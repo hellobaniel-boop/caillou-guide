@@ -1,0 +1,18 @@
+{
+  "name": "@twoai_mom × 까이유 첫 영어노출 영상 가이드",
+  "short_name": "까이유 가이드",
+  "description": "까이유 보드북 16권과 공식 유튜브 영상을 이어 주는 엄마표 영어노출 가이드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF5",
+  "theme_color": "#FFF7EC",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
