@@ -441,12 +441,14 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toSec = (d) => { const m = String(d || '').match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/); if (!m) return null; return m[3] ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]); };
 
-const junkSeg = /^(videos? for kids|watch cartoons? online|cartoon for (kids|children)|funny animated( cartoons?| cartoon)?|cartoon movie|full episode|best of \d{4}|videos for toddlers)$/i;
+const junkSeg = /^(videos? for kids|videos for toddlers|watch cartoons? online|watch online|cartoon for (kids|children)|cartoons? for kids|funny animated( cartoons?| cartoon)?( kids)?|cartoon movie|full episodes?|best of \d{4}|caillou cartoon|cartoon caillou|songs? for kids|learning for children|new on peacock|caillou song)$/i;
+function isJunk(p) { return junkSeg.test(String(p).replace(/^[-–—\s]+/, '').trim()); }
 function cleanTitle(t) {
-  let s = String(t || '').replace(/^Caillou\s*-\s*/i, '').replace(/\s*\|\s*(cartoon for kids|videos for kids)\s*$/i, '');
+  let s = String(t || '').replace(/^Caillou\s*-\s*/i, '').replace(/\s*[-–—]\s*(cartoon movie|cartoon for kids|videos for kids)\s*$/i, '');
   const parts = s.split('|').map(x => x.trim()).filter(Boolean);
-  const kept = parts.filter(p => !junkSeg.test(p));
+  const kept = parts.filter(p => !isJunk(p));
   s = (kept.length ? kept : parts).join(' · ');
+  s = s.replace(/^[★\s]*NEW[★\s]*/i, '').replace(/\s*[-–—]\s*$/,'');
   return s.replace(/\s*\((S\d{2}E\d{2})\)\s*/i, ' ').replace(/\s{2,}/g, ' ').trim();
 }
 function shortName(name) {
@@ -574,7 +576,7 @@ function renderBooks() {
   const note = [];
   if (q) note.push('“' + $('#q').value.trim() + '” 검색 결과');
   if (shortOnly) note.push('⏱ 대표 영상 6분 이내');
-  if (!q && !shortOnly) note.push('보드북 16권 전체');
+  if (!q && !shortOnly) { $('#resultNote').textContent = '보드북 16권 전체'; return; }
   note.push(shown + '권');
   $('#resultNote').textContent = note.join(' · ');
 }
