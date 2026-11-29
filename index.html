@@ -490,13 +490,14 @@ $$('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet(); });
 
 function playVideo(v, kicker, extra) {
+  const why = v.why_ko ? '<b>이 책에 맞춘 이유</b> · ' + esc(v.why_ko) : '';
   openSheet({
     kicker: kicker || '영상',
     title: v.title || cleanTitle(v.title_short) || '까이유 영상',
     meta: [v.duration && v.duration !== '(미확인)' ? '재생 시간 ' + v.duration : '', '공식 @caillou'].filter(Boolean).join(' · '),
     embed: embedVideo(v.video_id),
     href: v.url || watchUrl(v.video_id),
-    extra: extra
+    extra: why || extra
   });
 }
 function playPlaylist(p, kicker) {
@@ -542,13 +543,13 @@ function bookCard(b) {
     '<h3>' + esc(b.title) + '</h3>' +
     '<p class="ko">' + esc(b.title_ko) + '</p>' +
     '<span class="theme">' + esc(b.theme_ko) + '</span>' +
-    '<button class="vbtn" data-vid="' + esc(main.video_id) + '" data-title="' + esc(main.title) + '" data-dur="' + esc(main.duration) + '" data-url="' + esc(main.url) + '">' +
+    '<button class="vbtn" data-vid="' + esc(main.video_id) + '" data-title="' + esc(main.title) + '" data-dur="' + esc(main.duration) + '" data-url="' + esc(main.url) + '" data-why="' + esc(main.why_ko || '') + '">' +
       '<span class="thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" width="108" height="61"><span class="play"><span>▶</span></span>' + (dur ? '<span class="dur">' + esc(dur) + '</span>' : '') + '</span>' +
-      '<span class="vinfo"><span class="vt">' + esc(cleanTitle(main.title)) + '</span><span class="vs"><span class="ok">대표 영상</span> · 공식 까이유</span></span>' +
+      '<span class="vinfo"><span class="vt">' + esc(main.title_short || cleanTitle(main.title)) + '</span><span class="vs"><span class="ok">대표 영상</span> · 공식 까이유</span></span>' +
     '</button>' +
     '<div class="guide"><span class="gi">💬</span><span class="gt"><span class="lbl">엄마 가이드</span>' + esc(b.guide_ko) + '</span></div>' +
-    (alt ? '<button class="alt" data-vid="' + esc(alt.video_id) + '" data-title="' + esc(alt.title) + '" data-dur="' + esc(alt.duration) + '" data-url="' + esc(alt.url) + '">' +
-      '<span class="al">대체</span><span class="at">' + esc(cleanTitle(alt.title)) + '</span><span class="ad">' + esc(alt.duration || '') + '</span><span class="al" style="background:transparent;border:none;color:#E0765A">▶</span>' +
+    (alt ? '<button class="alt" data-vid="' + esc(alt.video_id) + '" data-title="' + esc(alt.title) + '" data-dur="' + esc(alt.duration) + '" data-url="' + esc(alt.url) + '" data-why="' + esc(alt.why_ko || '') + '">' +
+      '<span class="al">대체</span><span class="at">' + esc(alt.title_short || cleanTitle(alt.title)) + '</span><span class="ad">' + esc(alt.duration || '') + '</span><span class="al" style="background:transparent;border:none;color:#E0765A">▶</span>' +
     '</button>' : '') +
   '</article>';
 }
@@ -663,7 +664,7 @@ $('#moreList').innerHTML =
 document.addEventListener('click', (e) => {
   const v = e.target.closest('[data-vid]');
   if (v) {
-    playVideo({ video_id: v.dataset.vid, title: v.dataset.title, duration: v.dataset.dur, url: v.dataset.url });
+    playVideo({ video_id: v.dataset.vid, title: v.dataset.title, duration: v.dataset.dur, url: v.dataset.url, why_ko: v.dataset.why });
     return;
   }
   const pl = e.target.closest('[data-pl]');
