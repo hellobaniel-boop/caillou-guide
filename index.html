@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@twoai_mom × 까이유 첫 영어노출 영상 가이드</title>
+<meta name="description" content="까이유 보드북 16권과 공식 유튜브 영상을 이어 주는 엄마표 영어노출 가이드. 시즌·테마별 공식 재생목록 모음.">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+:root{
+  --cream:#FFFBF5; --cream2:#FDF3E7; --cream3:#F8EAD9;
+  --ink:#40342C; --ink-soft:#7B6A5C; --ink-mute:#9C8B7C;
+  --coral:#E0765A; --coral-deep:#C75E43; --coral-soft:#FDE4D8;
+  --mint:#DEEFE2; --mint-deep:#4F8A63;
+  --sky:#E2EDF9; --sky-deep:#4878A8;
+  --butter:#FBEECB; --butter-deep:#A6812C;
+  --lav:#ECE5F7; --lav-deep:#6E5E9B;
+  --line:rgba(64,52,44,.08);
+  --shadow:0 4px 16px rgba(170,130,100,.10);
+  --shadow-lg:0 10px 30px rgba(120,90,70,.18);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.6; letter-spacing:-.01em;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:480px; margin:0 auto; background:var(--cream); min-height:100vh; position:relative; overflow-x:hidden}
+/* ---------- hero ---------- */
+.hero{
+  padding:calc(26px + env(safe-area-inset-top)) 20px 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #FDE7D6 0%, rgba(253,231,214,0) 58%),
+    radial-gradient(110% 80% at 0% 10%, #F3EBFA 0%, rgba(243,235,250,0) 55%),
+    linear-gradient(180deg,#FFF9F0 0%, #FFFBF5 100%);
+  border-bottom:1px solid var(--line);
+}
+.gift-tag{
+  display:inline-flex; align-items:center; gap:6px;
+  background:#fff; border:1px solid rgba(224,118,90,.25); color:var(--coral-deep);
+  font-size:11.5px; font-weight:700; letter-spacing:.02em;
+  padding:5px 11px; border-radius:999px; box-shadow:0 2px 8px rgba(224,118,90,.10);
+}
+.gift-tag .dot{width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.hero h1{
+  margin:14px 0 0; font-size:22px; line-height:1.38; font-weight:800; letter-spacing:-.03em;
+}
+.hero h1 .handle{color:var(--coral-deep)}
+.hero h1 .x{color:var(--ink-mute); font-weight:600; padding:0 2px}
+.hero p.sub{margin:9px 0 0; font-size:13.5px; color:var(--ink-soft); line-height:1.6}
+.notice{
+  margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:16px;
+  padding:13px 14px; display:flex; gap:11px; align-items:flex-start;
+  box-shadow:var(--shadow);
+}
+.notice .ico{font-size:19px; line-height:1.2; flex:none}
+.notice .txt{font-size:12.8px; line-height:1.62; color:var(--ink-soft)}
+.notice .txt b{color:var(--ink); font-weight:700}
+.notice .txt .k{
+  display:inline-block; background:var(--cream2); border:1px solid rgba(64,52,44,.10);
+  border-radius:6px; padding:0 5px; font-weight:700; color:var(--ink); font-size:12px;
+}
+.stats{display:flex; gap:7px; margin-top:14px; flex-wrap:wrap}
+.stat{
+  background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:10px;
+  padding:5px 9px; font-size:11.5px; color:var(--ink-soft); font-weight:600;
+}
+.stat b{color:var(--coral-deep); font-weight:800}
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky; top:0; z-index:30;
+  display:flex; gap:6px; padding:10px 14px;
+  background:rgba(255,251,245,.92); backdrop-filter:saturate(160%) blur(12px);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.tab{
+  flex:1; appearance:none; border:1px solid transparent; background:transparent;
+  color:var(--ink-soft); font:inherit; font-size:13px; font-weight:700; letter-spacing:-.02em;
+  padding:10px 4px; border-radius:13px; cursor:pointer; transition:.18s;
+  display:flex; align-items:center; justify-content:center; gap:4px; min-height:44px;
+}
+.tab .em{font-size:14px}
+.tab[aria-selected="true"]{
+  background:#fff; color:var(--coral-deep); border-color:rgba(224,118,90,.22);
+  box-shadow:0 3px 10px rgba(224,118,90,.13);
+}
+.panel{padding:16px 16px 8px; animation:fade .22s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel[hidden]{display:none}
+/* ---------- search / filter ---------- */
+.tools{display:flex; flex-direction:column; gap:9px; margin-bottom:16px}
+.search{position:relative}
+.search input{
+  width:100%; font:inherit; font-size:16px; color:var(--ink);
+  padding:12px 40px 12px 38px; border-radius:14px; border:1px solid rgba(64,52,44,.12);
+  background:#fff; box-shadow:0 2px 8px rgba(170,130,100,.06); outline:none;
+}
+.search input::placeholder{color:#B8A899; font-size:14px}
+.search input:focus{border-color:rgba(224,118,90,.55); box-shadow:0 0 0 3px rgba(224,118,90,.12)}
+.search .si{position:absolute; left:13px; top:50%; transform:translateY(-50%); font-size:15px; opacity:.55}
+.search .clear{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;border:none;background:var(--cream2);color:var(--ink-soft);
+  font-size:13px; cursor:pointer; display:none; align-items:center; justify-content:center;
+}
+.search .clear.on{display:flex}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{
+  appearance:none; font:inherit; font-size:12.5px; font-weight:700; color:var(--ink-soft);
+  background:#fff; border:1px solid rgba(64,52,44,.12); border-radius:999px;
+  padding:8px 13px; cursor:pointer; min-height:38px; display:inline-flex; align-items:center; gap:5px;
+  transition:.15s;
+}
+.chip[aria-pressed="true"]{
+  background:var(--coral); border-color:var(--coral); color:#fff;
+  box-shadow:0 4px 12px rgba(224,118,90,.28);
+}
+.chip .n{font-size:11px; opacity:.75}
+.result-note{font-size:12px; color:var(--ink-mute); margin:0 0 14px; padding-left:2px}
+/* ---------- section ---------- */
+.sec{margin-bottom:26px}
+.sec-head{display:flex; align-items:center; gap:9px; margin:0 0 12px; padding-left:2px}
+.sec-head h2{font-size:15.5px; margin:0; font-weight:800; letter-spacing:-.02em}
+.sec-head .cnt{
+  font-size:11px; font-weight:800; color:var(--ink-soft); background:var(--cream2);
+  border-radius:999px; padding:3px 8px;
+}
+.sec-head .bar{width:4px; height:15px; border-radius:2px; background:var(--coral); flex:none}
+.sec-desc{font-size:12.3px; color:var(--ink-mute); margin:-6px 0 12px; padding-left:2px; line-height:1.55}
+/* ---------- book card ---------- */
+.card{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:15px 15px 13px; margin-bottom:12px; box-shadow:var(--shadow);
+}
+.card-top{display:flex; align-items:flex-start; gap:10px; margin-bottom:4px}
+.set-pill{
+  font-size:10.5px; font-weight:800; letter-spacing:.01em; padding:4px 8px; border-radius:8px; flex:none; margin-top:3px;
+}
+.set-0{background:var(--butter); color:var(--butter-deep)}
+.set-1{background:var(--mint); color:var(--mint-deep)}
+.set-2{background:var(--sky); color:var(--sky-deep)}
+.set-3{background:var(--lav); color:var(--lav-deep)}
+.set-4{background:var(--coral-soft); color:var(--coral-deep)}
+.no{margin-left:auto; font-size:11px; font-weight:800; color:#C9B8A8; letter-spacing:.04em; flex:none; margin-top:4px}
+.card h3{margin:0; font-size:17px; font-weight:800; letter-spacing:-.025em; line-height:1.3}
+.card .ko{margin:2px 0 0; font-size:13px; color:var(--ink-soft); font-weight:600}
+.card .theme{
+  display:inline-block; margin:8px 0 0; font-size:11.5px; color:var(--ink-mute);
+  background:var(--cream2); border-radius:7px; padding:3px 8px; line-height:1.4;
+}
+.short-pill{
+  display:none; align-items:center; gap:3px; font-size:10px; font-weight:800;
+  color:var(--mint-deep); background:var(--mint); border-radius:6px; padding:3px 6px; margin-left:6px;
+  vertical-align:middle;
+}
+/* video button */
+.vbtn{
+  width:100%; display:flex; align-items:center; gap:11px; text-align:left; font:inherit;
+  background:var(--cream); border:1px solid var(--line); border-radius:14px;
+  padding:8px; margin-top:11px; cursor:pointer; min-height:60px; transition:.15s;
+}
+.vbtn:active{transform:scale(.985); background:var(--cream2)}
+.thumb{
+  position:relative; width:108px; height:61px; flex:none; border-radius:10px; overflow:hidden;
+  background:linear-gradient(135deg,#F5E6D6,#EDD9C4);
+}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb .play{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(40,30,24,.18);
+}
+.thumb .play span{
+  width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.93);
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:#40342C; padding-left:2px;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.dur{
+  position:absolute; right:4px; bottom:4px; background:rgba(35,27,22,.82); color:#fff;
+  font-size:10px; font-weight:700; padding:1px 5px; border-radius:5px; letter-spacing:.02em;
+}
+.vbtn .vinfo{min-width:0; flex:1}
+.vbtn .vt{
+  font-size:13.2px; font-weight:700; line-height:1.35; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.vbtn .vs{font-size:10.8px; color:var(--ink-mute); margin-top:3px; font-weight:600}
+.vbtn .vs .ok{color:var(--mint-deep)}
+/* guide */
+.guide{
+  display:flex; gap:9px; margin-top:11px; background:var(--cream2);
+  border-radius:13px; padding:11px 12px;
+}
+.guide .gi{font-size:14px; flex:none; line-height:1.4}
+.guide .gt{font-size:13px; line-height:1.68; color:#5C4C40; letter-spacing:-.01em}
+.guide .lbl{display:block; font-size:10.5px; font-weight:800; color:var(--coral-deep); letter-spacing:.02em; margin-bottom:2px}
+/* alt */
+.alt{
+  width:100%; display:flex; align-items:center; gap:8px; font:inherit; text-align:left;
+  background:transparent; border:1px dashed rgba(64,52,44,.16); border-radius:11px;
+  padding:9px 11px; margin-top:9px; cursor:pointer; color:var(--ink-soft); min-height:44px;
+}
+.alt:active{background:var(--cream2)}
+.alt .al{font-size:10px; font-weight:800; color:var(--ink-mute); background:#fff; border:1px solid var(--line); border-radius:5px; padding:1px 5px; flex:none}
+.alt .at{font-size:12.3px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.alt .ad{font-size:10.5px; color:var(--ink-mute); font-weight:700; flex:none}
+/* ---------- playlist card ---------- */
+.sec .pcard, .pcard{
+  background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px;
+  margin-bottom:10px; box-shadow:var(--shadow);
+}
+.pcard .ptop{display:flex; align-items:center; gap:8px; margin-bottom:3px}
+.kind-pill{font-size:10px; font-weight:800; padding:3px 7px; border-radius:6px; background:var(--sky); color:var(--sky-deep); flex:none}
+.kind-pill.season{background:var(--butter); color:var(--butter-deep)}
+.kind-pill.song{background:var(--lav); color:var(--lav-deep)}
+.kind-pill.kind{background:var(--mint); color:var(--mint-deep)}
+.pcard h3{margin:4px 0 0; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.pcard .pnote{font-size:12.2px; color:var(--ink-soft); margin:6px 0 0; line-height:1.6}
+.pcard .cnt2{font-size:11px; color:var(--ink-mute); font-weight:700; margin-top:5px}
+.prow{display:flex; gap:8px; align-items:center; margin-top:11px}
+.popen{
+  flex:1; font:inherit; font-size:13px; font-weight:800; color:#fff; background:var(--coral);
+  border:none; border-radius:12px; padding:12px; cursor:pointer; min-height:46px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  box-shadow:0 4px 12px rgba(224,118,90,.24);
+}
+.popen:active{transform:scale(.985)}
+.plink{
+  flex:none; width:46px; height:46px; border-radius:12px; border:1px solid var(--line); background:var(--cream);
+  display:flex; align-items:center; justify-content:center; color:var(--ink-soft); font-size:15px;
+  text-decoration:none;
+}
+.samples{margin-top:11px; border-top:1px dashed rgba(64,52,44,.12); padding-top:9px}
+.samples .sl{font-size:10px; font-weight:800; color:var(--ink-mute); letter-spacing:.03em; margin-bottom:4px}
+.srow{
+  width:100%; display:flex; align-items:center; gap:7px; font:inherit; text-align:left;
+  background:transparent; border:none; padding:8px 2px; cursor:pointer; color:var(--ink);
+  min-height:40px; border-radius:8px;
+}
+.srow:active{background:var(--cream2)}
+.srow .sp{font-size:9px; color:var(--coral); flex:none}
+.srow .st{font-size:12.2px; line-height:1.4; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#5C4C40; font-weight:600}
+/* ---------- classic episode rows ---------- */
+.epgroup{margin-bottom:18px}
+.epgroup h4{
+  margin:0 0 7px; font-size:12.5px; font-weight:800; color:var(--ink-soft);
+  display:flex; align-items:center; gap:7px; padding-left:2px;
+}
+.epgroup h4 .cbadge{background:var(--cream3); color:var(--ink); border-radius:6px; padding:2px 7px; font-size:11px}
+.epgroup h4 .n2{font-size:10.5px; color:var(--ink-mute); font-weight:700}
+.erow{
+  width:100%; display:flex; align-items:center; gap:9px; font:inherit; text-align:left;
+  background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 11px;
+  margin-bottom:6px; cursor:pointer; min-height:48px; box-shadow:0 2px 6px rgba(170,130,100,.05);
+}
+.erow:active{background:var(--cream2)}
+.erow .ec{font-size:10px; font-weight:800; color:var(--coral-deep); background:var(--coral-soft); border-radius:5px; padding:2px 6px; flex:none}
+.erow .et{font-size:12.8px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#4C3E34}
+.erow .ed{font-size:10.5px; color:var(--ink-mute); font-weight:700; flex:none}
+.erow .ep{font-size:10px; color:var(--coral); flex:none}
+/* ---------- details / big link list ---------- */
+details.more{
+  background:#fff; border:1px solid var(--line); border-radius:16px; padding:0; margin:6px 0 18px; overflow:hidden;
+}
+details.more > summary{
+  list-style:none; cursor:pointer; padding:14px; font-size:13px; font-weight:800; color:var(--ink-soft);
+  display:flex; align-items:center; gap:7px; min-height:48px;
+}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary .arw{margin-left:auto; font-size:11px; transition:.2s}
+details.more[open] > summary .arw{transform:rotate(180deg)}
+details.more .inner{padding:0 12px 12px}
+.biglink{
+  display:flex; align-items:center; gap:9px; background:var(--cream); border:1px solid var(--line);
+  border-radius:11px; padding:11px 12px; margin-top:7px; text-decoration:none; color:var(--ink);
+  min-height:48px;
+}
+.biglink .bt{font-size:12.3px; font-weight:600; line-height:1.4; color:#4C3E34}
+.biglink .bn{font-size:10.5px; color:var(--ink-mute); font-weight:700; margin-top:1px}
+.biglink .ba{margin-left:auto; font-size:11px; color:var(--coral); font-weight:800; flex:none}
+/* ---------- empty ---------- */
+.empty{
+  text-align:center; padding:34px 18px; background:#fff; border:1px dashed rgba(64,52,44,.15);
+  border-radius:16px; color:var(--ink-soft); font-size:13px; line-height:1.7;
+}
+.empty .e1{font-size:26px; display:block; margin-bottom:8px}
+/* ---------- footer ---------- */
+.foot{
+  padding:22px 20px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line);
+  margin-top:18px; background:linear-gradient(180deg,#FFFBF5,#FDF6EC);
+}
+.foot p{margin:0 0 7px; font-size:11.5px; color:var(--ink-mute); line-height:1.7}
+.foot .brand{font-size:12.5px; font-weight:800; color:var(--ink-soft); letter-spacing:-.01em}
+.foot a{color:var(--coral-deep); text-decoration:none; font-weight:700}
+/* ---------- sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:100; display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute; inset:0; background:rgba(48,35,27,.52); backdrop-filter:blur(2px); animation:fade .2s ease}
+.sheet-panel{
+  position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:480px;
+  background:var(--cream); border-radius:22px 22px 0 0; padding:14px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow-lg); animation:up .26s cubic-bezier(.22,.8,.3,1);
+  max-height:92vh; overflow-y:auto;
+}
+@keyframes up{from{transform:translate(-50%,14px); opacity:.6}to{transform:translate(-50%,0); opacity:1}}
+.sheet-head{display:flex; align-items:flex-start; gap:10px; margin-bottom:11px}
+.sheet-head .k{font-size:10px; font-weight:800; color:var(--coral-deep); letter-spacing:.04em; margin:0 0 3px}
+.sheet-head h2{margin:0; font-size:15.5px; font-weight:800; line-height:1.4; letter-spacing:-.02em; padding-right:4px}
+.sheet-head .m{margin:5px 0 0; font-size:11.5px; color:var(--ink-mute); font-weight:600}
+.xbtn{
+  flex:none; width:36px; height:36px; border-radius:50%; border:none; background:#fff; color:var(--ink-soft);
+  font-size:15px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.10); display:flex; align-items:center; justify-content:center;
+}
+.player{
+  position:relative; width:100%; aspect-ratio:16/9; background:#1c1713; border-radius:14px; overflow:hidden;
+}
+.player iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.player .ph{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#F4E7DA; font-size:12px; gap:6px; text-align:center; padding:16px; line-height:1.6;
+}
+.ytbtn{
+  display:flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:11px;
+  background:#E0765A; color:#fff; text-decoration:none; font-size:14px; font-weight:800;
+  border-radius:13px; padding:14px; min-height:50px; box-shadow:0 5px 14px rgba(224,118,90,.26);
+}
+.ytbtn:active{transform:scale(.99)}
+.ytbtn span.ar{font-size:12px; opacity:.85}
+.sheet-hint{font-size:11.5px; color:var(--ink-mute); line-height:1.65; margin:9px 2px 0}
+.sheet-extra{margin-top:11px; font-size:12px; color:var(--ink-soft); background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; line-height:1.65}
+.sheet-extra b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="gift-tag"><span class="dot"></span>까이유 2차 공구 구매인증 사은품</span>
+    <h1><span class="handle">@twoai_mom</span> <span class="x">×</span> 까이유<br>첫 영어노출 영상 가이드</h1>
+    <p class="sub">보드북 16권에 공식 까이유 영상을 1~2편씩 붙였어요.<br>책 펴기 전에, 책 덮은 뒤에 5분만 같이 봐 주세요 🤍</p>
+
+    <div class="notice">
+      <span class="ico">📱</span>
+      <div class="txt">
+        <b>인스타그램 안에서 열렸다면</b> 우측 상단 <span class="k">⋯</span> → <b>외부 브라우저로 열기</b>를 눌러 주세요. 유튜브가 훨씬 매끄럽게 재생돼요.
+      </div>
+    </div>
+
+    <div class="stats">
+      <span class="stat">보드북 <b>16권</b></span>
+      <span class="stat">공식 영상 <b>32편</b></span>
+      <span class="stat">시즌 <b>6개</b></span>
+      <span class="stat">테마 <b>22개</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="가이드 탭">
+    <button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true"><span class="em">📚</span>보드북 16권</button>
+    <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false"><span class="em">📺</span>시즌별 모음</button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false"><span class="em">🎵</span>테마별 모음</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+      <div class="tools">
+        <div class="search">
+          <span class="si">🔍</span>
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="책 제목·주제로 찾기 (예: 목욕, colors)" aria-label="책 검색">
+          <button class="clear" id="qclear" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="chips">
+          <button class="chip" id="shortFilter" aria-pressed="false">⏱ 5분 컷만 보기 <span class="n" id="shortCnt"></span></button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote"></p>
+      <div id="bookList"></div>
+      <div id="bookEmpty" class="empty" hidden>
+        <span class="e1">🔎</span>
+        조건에 맞는 책이 없어요.<br>검색어를 지우거나 <b>5분 컷 필터</b>를 꺼 보세요.
+      </div>
+    </section>
+
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+      <div class="sec">
+        <div class="sec-head"><span class="bar"></span><h2>New Adventures 시즌 1~5</h2><span class="cnt">각 30편</span></div>
+        <p class="sec-desc">3D로 새로 만든 리부트 시즌이에요. 화면이 깔끔해서 처음 보여주기 좋고, 최신 Season 5가 가장 선명해요.</p>
+        <div id="seasonList"></div>
+      </div>
+      <div class="sec">
+        <div class="sec-head"><span class="bar"></span><h2>클래식 2D 에피소드</h2><span class="cnt" id="classicCnt"></span></div>
+        <p class="sec-desc">옛날 2D 까이유는 시즌 재생목록이 없어서 한 편씩 따로 올라와 있어요. 5분짜리가 많아 29개월에게 가장 실용적이에요.</p>
+        <div id="classicList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div id="themeList"></div>
+      <details class="more">
+        <summary>🎄 학교·기념일·그 외 모음 더 보기 <span class="arw">▼</span></summary>
+        <div class="inner" id="moreList"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="brand">@twoai_mom × 까이유 첫 영어노출 영상 가이드</p>
+    <p>모든 영상·재생목록은 까이유 공식 유튜브 <a href="https://www.youtube.com/@caillou" target="_blank" rel="noopener">Caillou – WildBrain (@caillou)</a> 채널의 실제 링크예요.</p>
+    <p>영상은 까이유 공식 채널에서 무료로 공개된 것이고, 이 페이지는 책과 영상을 이어 주는 안내만 담았어요. 아이와 함께 보실 때는 하루 10~15분, 화면과 40cm 이상 거리를 지켜 주세요.</p>
+    <p>즐겨찾기나 홈 화면에 추가해 두면 인스타를 거치지 않고 바로 열 수 있어요.</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="bd" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div style="min-width:0;flex:1">
+        <p class="k" id="sheetKicker">영상</p>
+        <h2 id="sheetTitle">—</h2>
+        <p class="m" id="sheetMeta"></p>
+      </div>
+      <button class="xbtn" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="player" id="player"><div class="ph">영상을 불러오는 중…</div></div>
+    <a class="ytbtn" id="sheetOpen" target="_blank" rel="noopener">▶ 유튜브 앱에서 바로 열기 <span class="ar">↗</span></a>
+    <p class="sheet-hint">플레이어가 검게만 나오거나 재생이 안 되면 위 <b>유튜브 앱에서 열기</b>를 눌러 주세요. 인스타 안에서 열었다면 <b>⋯ → 외부 브라우저로 열기</b>가 가장 확실해요.</p>
+    <div class="sheet-extra" id="sheetExtra" hidden></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"books":[{"no":1,"set":"슬라이드북","set_order":1,"title":"What's Inside?","title_ko":"무엇이 들어 있을까?","theme_ko":"상자·가방 안을 들여다보고 무엇이 들었는지 맞히기","guide_ko":"책에서 '뭐가 들어 있을까?' 하고 한 장 넘기기 전에 3초만 기다려 주세요. 영상 속 할아버지처럼 '힌트 줄게' 하고 말해주면, 아이가 먼저 맞히려고 달려들어요.","videos":[{"role":"main","video_id":"6eSdRhyB_vo","url":"https://www.youtube.com/watch?v=6eSdRhyB_vo","title":"Caillou and the Mystery Box | Caillou Cartoon","title_short":"Caillou and the Mystery Box","duration":"23:37","thumbnail":"https://i.ytimg.com/vi/6eSdRhyB_vo/hqdefault.jpg","embed_allowed":null,"why_ko":"할아버지가 상자에 든 물건을 힌트로 맞히게 하는 이야기라 '무엇이 들어 있을까?' 주제와 바로 이어져요. 영상 초반에 실제로 'What's in the box?' 대사를 반복합니다."},{"role":"alt","video_id":"uUKxLsLrOvI","url":"https://www.youtube.com/watch?v=uUKxLsLrOvI","title":"Caillou's Toy Unboxing | Caillou Cartoon","title_short":"Caillou's Toy Unboxing","duration":"23:36","thumbnail":"https://i.ytimg.com/vi/uUKxLsLrOvI/hqdefault.jpg","embed_allowed":null,"why_ko":"장난감 상자를 열어보는 구성이라 상자·포장 주제의 대체 영상으로 좋아요."}]},{"no":2,"set":"슬라이드북","set_order":1,"title":"What's Missing?","title_ko":"뭐가 없어졌지?","theme_ko":"없어진 것을 찾기(찾기 놀이·기억 놀이)","guide_ko":"책장을 넘기기 전에 '뭐가 없어졌지?' 하고 같이 찾아보세요. 영상에서 까이유가 고양이 길버트를 찾을 때 '어디 있지~' 같이 불러주면 그대로 찾기 놀이가 돼요.","videos":[{"role":"main","video_id":"PpNj1bScLec","url":"https://www.youtube.com/watch?v=PpNj1bScLec","title":"Caillou - Where's Gilbert? (S04E01) | Videos For Kids","title_short":"Caillou - Where's Gilbert? (S04E01)","duration":"23:38","thumbnail":"https://i.ytimg.com/vi/PpNj1bScLec/hqdefault.jpg","embed_allowed":null,"why_ko":"고양이 길버트가 사라져 온 집 안을 찾아다니는 줄거리(영상 초반 대사로 확인)라, 없는 것을 찾는 주제에 가장 잘 맞아요."},{"role":"alt","video_id":"VdCUvHByYfE","url":"https://www.youtube.com/watch?v=VdCUvHByYfE","title":"Caillou and the Mystery of the Missing Ball | Caillou - WildBrain | Learning for Children","title_short":"Caillou and the Mystery of the Missing Ball","duration":"56:19","thumbnail":"https://i.ytimg.com/vi/VdCUvHByYfE/hqdefault.jpg","embed_allowed":null,"why_ko":"공이 사라져서 찾는 이야기. 길이가 길어서 하루 한 장면씩 보는 용도로 좋아요."}]},{"no":3,"set":"슬라이드북","set_order":1,"title":"What's the Difference?","title_ko":"뭐가 다르지?","theme_ko":"같은 것과 다른 것 구분, 반대말","guide_ko":"책에서 두 그림의 다른 점을 하나만 짚어주세요. 영상에서 큰/작은, 위/아래 같은 반대말이 나오면 손으로 같이 표현해주면 29개월도 따라 해요.","videos":[{"role":"main","video_id":"wdDiEzqRNeM","url":"https://www.youtube.com/watch?v=wdDiEzqRNeM","title":"Caillou Learns the Opposites | Caillou Cartoon","title_short":"Caillou Learns the Opposites","duration":"12:56","thumbnail":"https://i.ytimg.com/vi/wdDiEzqRNeM/hqdefault.jpg","embed_allowed":null,"why_ko":"반대말(opposites)을 다루는 영상이라 '뭐가 다르지?' 주제 중 차이·비교에 그대로 맞아요. 12분대라 한 번에 보기 좋은 길이예요."},{"role":"alt","video_id":"M2fxbn_yeAY","url":"https://www.youtube.com/watch?v=M2fxbn_yeAY","title":"Caillou Meets the Twins | Caillou Cartoon","title_short":"Caillou Meets the Twins","duration":"22:41","thumbnail":"https://i.ytimg.com/vi/M2fxbn_yeAY/hqdefault.jpg","embed_allowed":null,"why_ko":"쌍둥이를 만나 같은 점·다른 점을 구분하는 이야기라 '같은데 다르다'를 보여주기 좋아요."}]},{"no":4,"set":"슬라이드북","set_order":1,"title":"Peek-A-Boo!","title_ko":"까꿍!","theme_ko":"숨바꼭질·까꿍 놀이","guide_ko":"책을 얼굴에 가리고 '까꿍!'만 해도 29개월은 웃겨요. 영상에서 숨바꼭질하는 장면이 나올 때 같이 '까꿍' 해주면 책과 영상이 한 놀이로 이어져요.","videos":[{"role":"main","video_id":"34qTgkX5ZRw","url":"https://www.youtube.com/watch?v=34qTgkX5ZRw","title":"Caillou - Caillou's Hiding Place (S01E18) | Videos For Kids","title_short":"Caillou - Caillou's Hiding Place (S01E18)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/34qTgkX5ZRw/hqdefault.jpg","embed_allowed":null,"why_ko":"클래식 5분 에피소드로 제목부터 '숨는 곳'이에요. 짧아서 까꿍 놀이 직전에 한 편만 틀어주기 좋아요."},{"role":"alt","video_id":"ShxifJznNqI","url":"https://www.youtube.com/watch?v=ShxifJznNqI","title":"Cartoon | Peek-a-boo | Caillou | Videos For Kids","title_short":"Peek-a-boo | Caillou","duration":"22:01","thumbnail":"https://i.ytimg.com/vi/ShxifJznNqI/hqdefault.jpg","embed_allowed":null,"why_ko":"제목이 'Peek-a-boo'인 모음 영상. 까꿍 놀이를 주제로 길게 틀어두고 싶을 때 쓰세요."}]},{"no":5,"set":"플랩 보드북","set_order":2,"title":"Tell Me Which","title_ko":"어느 걸 고를까?","theme_ko":"여러 개 중에 하나 고르기","guide_ko":"책에서 '엄마는 이거, ○○는 어느 거?' 하고 아이 손가락으로 고르게 해주세요. 영상에서 호박을 골라보는 장면이랑 똑같은 놀이예요.","videos":[{"role":"main","video_id":"xmMbZsA9lLA","url":"https://www.youtube.com/watch?v=xmMbZsA9lLA","title":"Caillou - Pumpkin Patch Kid (S02E08) | Videos For Kids","title_short":"Caillou - Pumpkin Patch Kid (S02E08)","duration":"22:38","thumbnail":"https://i.ytimg.com/vi/xmMbZsA9lLA/hqdefault.jpg","embed_allowed":null,"why_ko":"할아버지와 호박 밭에 가서 여러 호박 중 하나를 고르는 이야기(영상 초반 대사로 확인)라 '어느 걸 고를까?'에 딱 맞아요."},{"role":"alt","video_id":"_K134-C9j1k","url":"https://www.youtube.com/watch?v=_K134-C9j1k","title":"Caillou - Caillou Goes to the Zoo (S01E23) | Videos For Kids","title_short":"Caillou - Caillou Goes to the Zoo (S01E23)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/_K134-C9j1k/hqdefault.jpg","embed_allowed":null,"why_ko":"동물원에서 '어느 동물부터 볼까' 고르는 상황으로 이어가기 좋은 5분 클래식 에피소드예요."}]},{"no":6,"set":"플랩 보드북","set_order":2,"title":"It's Me!","title_ko":"나야 나!","theme_ko":"자기 자신 알기(이름·거울·'나도 큰 아이')","guide_ko":"거울 앞에서 '이거 누구지? ○○야!' 하고 이름 불러주는 놀이로 시작해 보세요. 영상은 '나도 큰 아이야' 하는 이야기라 아이가 자기 이야기로 받아들여요.","videos":[{"role":"main","video_id":"W94dTqvJ-Uk","url":"https://www.youtube.com/watch?v=W94dTqvJ-Uk","title":"Caillou - Big Kid Caillou (S05E05) | Cartoon for Kids","title_short":"Caillou - Big Kid Caillou (S05E05)","duration":"22:51","thumbnail":"https://i.ytimg.com/vi/W94dTqvJ-Uk/hqdefault.jpg","embed_allowed":null,"why_ko":"'큰 아이'로 보이고 싶어 하는 이야기(영상 초반 대사로 확인)라 자아·자기 인식 주제에 맞아요."},{"role":"alt","video_id":"__3wd5aLlcE","url":"https://www.youtube.com/watch?v=__3wd5aLlcE","title":"Caillou and the Mirror Maze | Caillou Cartoon","title_short":"Caillou and the Mirror Maze","duration":"18:08","thumbnail":"https://i.ytimg.com/vi/__3wd5aLlcE/hqdefault.jpg","embed_allowed":null,"why_ko":"제목 그대로 '거울 미로'를 소재로 한 영상. 거울 앞 자기 모습 놀이와 연결하기 좋아요."}]},{"no":7,"set":"플랩 보드북","set_order":2,"title":"Where Am I?","title_ko":"여기는 어디?","theme_ko":"장소·우리 집·길 찾기","guide_ko":"책에서 '여기는 어디? 우리 집은 어디?' 물어보고, 영상에서 까이유가 집 주소를 확인하는 장면을 같이 봐요. 외출 전에 한 번 보여주면 좋아요.","videos":[{"role":"main","video_id":"r37mZgA9UnI","url":"https://www.youtube.com/watch?v=r37mZgA9UnI","title":"Caillou - Where I Live (S03E13) | Videos For Kids","title_short":"Caillou - Where I Live (S03E13)","duration":"22:39","thumbnail":"https://i.ytimg.com/vi/r37mZgA9UnI/hqdefault.jpg","embed_allowed":null,"why_ko":"집·주소·동네를 확인하는 이야기(영상 초반에 주소 숫자를 읽는 장면)라 '여기는 어디' 주제에 맞아요."},{"role":"alt","video_id":"f21HYWDnK8A","url":"https://www.youtube.com/watch?v=f21HYWDnK8A","title":"Caillou Gets Lost in the Supermarket | Caillou Cartoon","title_short":"Caillou Gets Lost in the Supermarket","duration":"51:50","thumbnail":"https://i.ytimg.com/vi/f21HYWDnK8A/hqdefault.jpg","embed_allowed":null,"why_ko":"마트에서 엄마를 잃어버리는 이야기. '엄마를 잃어버리면 여기서 기다리기' 약속을 만들 때 쓰기 좋아요. 길이가 길어서 필요한 장면만 보여주세요."}]},{"no":8,"set":"플랩 보드북","set_order":2,"title":"One or Many","title_ko":"하나일까 여럿일까?","theme_ko":"수 세기(하나·여럿)","guide_ko":"책에서 사과 하나를 손가락으로 짚고 '하나!' 하고 소리 내어 세어보세요. 영상의 숫자 노래는 따라 부르기 좋아서 차 안에서도 틀어주면 좋아요.","videos":[{"role":"main","video_id":"VcqccPCcGbA","url":"https://www.youtube.com/watch?v=VcqccPCcGbA","title":"Caillou Counts Apples | Caillou Cartoon","title_short":"Caillou Counts Apples","duration":"11:05","thumbnail":"https://i.ytimg.com/vi/VcqccPCcGbA/hqdefault.jpg","embed_allowed":null,"why_ko":"제목 그대로 사과를 세는 이야기라 '하나/여럿' 주제에 가장 직접적으로 맞아요."},{"role":"alt","video_id":"e3oQbO9Bz0M","url":"https://www.youtube.com/watch?v=e3oQbO9Bz0M","title":"Learn Numbers with Caillou | Caillou can count from 1 to10 | WATCH ONLINE | Songs for kids","title_short":"Learn Numbers with Caillou (1→10)","duration":"11:41","thumbnail":"https://i.ytimg.com/vi/e3oQbO9Bz0M/hqdefault.jpg","embed_allowed":null,"why_ko":"1부터 10까지 세는 노래 형식이라 흥얼거리며 따라 하기 좋아요."}]},{"no":9,"set":"빅 보드북","set_order":3,"title":"My Birth","title_ko":"내가 태어났을 때","theme_ko":"아기 탄생·동생 맞이","guide_ko":"둘째가 태어난 날 사진 한 장 펴놓고 이 영상을 같이 보세요. '이날 ○○이가 형/누나가 됐어' 하고 이야기하면 동생을 미워하는 마음도 조금 풀려요.","videos":[{"role":"main","video_id":"jo-FtXX5CsA","url":"https://www.youtube.com/watch?v=jo-FtXX5CsA","title":"Caillou - Big Brother Caillou (S01E12) | Cartoon for Kids","title_short":"Caillou - Big Brother Caillou (S01E12)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/jo-FtXX5CsA/hqdefault.jpg","embed_allowed":null,"why_ko":"여동생 로지가 태어나 까이유가 오빠가 되는 클래식 에피소드. 5분이라 첫째와 함께 보기 부담이 없어요."},{"role":"alt","video_id":"vBJXMcVBX9A","url":"https://www.youtube.com/watch?v=vBJXMcVBX9A","title":"Caillou and the Baby | Caillou Cartoon","title_short":"Caillou and the Baby","duration":"16:17","thumbnail":"https://i.ytimg.com/vi/vBJXMcVBX9A/hqdefault.jpg","embed_allowed":null,"why_ko":"아기를 돌보고 함께 지내는 이야기 모음. 둘째가 크면서 다시 보여주기 좋아요."}]},{"no":10,"set":"빅 보드북","set_order":3,"title":"Discovers","title_ko":"발견","theme_ko":"탐험·발견·보물찾기","guide_ko":"집 안에 장난감 하나 숨겨두고 '보물찾기' 놀이로 이어가 보세요. 영상처럼 종이에 단서를 그려주면 더 신나해요.","videos":[{"role":"main","video_id":"qla63P4Znwo","url":"https://www.youtube.com/watch?v=qla63P4Znwo","title":"Caillou - The Treasure Chest (S02E02) | Videos For Kids","title_short":"Caillou - The Treasure Chest (S02E02)","duration":"22:39","thumbnail":"https://i.ytimg.com/vi/qla63P4Znwo/hqdefault.jpg","embed_allowed":null,"why_ko":"보물상자를 발견하는 이야기로 '발견' 주제에 맞아요."},{"role":"alt","video_id":"wxcjys5KgoE","url":"https://www.youtube.com/watch?v=wxcjys5KgoE","title":"Caillou and the Toy Store Treasure Hunt! | Caillou - WildBrain | Learning for Children","title_short":"Caillou and the Toy Store Treasure Hunt!","duration":"30:43","thumbnail":"https://i.ytimg.com/vi/wxcjys5KgoE/hqdefault.jpg","embed_allowed":null,"why_ko":"장난감 가게에서 보물찾기를 하는 구성. 집 안 보물찾기 놀이 전에 틀어주기 좋아요."}]},{"no":11,"set":"미니 보드북","set_order":4,"title":"Time to Eat","title_ko":"밥 먹을 시간","theme_ko":"식사·편식","guide_ko":"밥 먹기 10분 전에 틀어주세요. 채소를 싫어하는 장면이 나와서 '까이유도 채소 싫어했대' 하고 같이 웃으면 밥상 분위기가 편해져요.","videos":[{"role":"main","video_id":"PO1vOxv82_M","url":"https://www.youtube.com/watch?v=PO1vOxv82_M","title":"Caillou - Caillou Hates Vegetables (S01E03) | Videos For Kids","title_short":"Caillou - Caillou Hates Vegetables (S01E03)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/PO1vOxv82_M/hqdefault.jpg","embed_allowed":null,"why_ko":"편식이 주제인 클래식 5분 에피소드. 밥상 앞에서 짧게 틀기 좋아요."},{"role":"alt","video_id":"obVsCmFm_MY","url":"https://www.youtube.com/watch?v=obVsCmFm_MY","title":"Caillou's favourite plate | Caillou - WildBrain | Learning for Children","title_short":"Caillou's favourite plate","duration":"22:38","thumbnail":"https://i.ytimg.com/vi/obVsCmFm_MY/hqdefault.jpg","embed_allowed":null,"why_ko":"자기 그릇·식사 시간 이야기 모음. '○○ 그릇에 담아볼까?'로 이어가기 좋아요."}]},{"no":12,"set":"미니 보드북","set_order":4,"title":"Time for a Bath","title_ko":"목욕할 시간","theme_ko":"목욕·씻기","guide_ko":"목욕물 받는 동안 틀어주면 거부감이 줄어요. 욕실에서 '까이유처럼 머리 감아볼까?' 하고 놀이처럼 말해주세요.","videos":[{"role":"main","video_id":"NS-GlR6xE0o","url":"https://www.youtube.com/watch?v=NS-GlR6xE0o","title":"Caillou - Caillou in the Bathtub (S01E14) | Cartoon for Kids","title_short":"Caillou - Caillou in the Bathtub (S01E14)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/NS-GlR6xE0o/hqdefault.jpg","embed_allowed":null,"why_ko":"제목 그대로 욕조에서의 목욕 이야기. 5분이라 목욕 준비하면서 딱 한 편이에요."},{"role":"alt","video_id":"SNaAaRsbsy4","url":"https://www.youtube.com/watch?v=SNaAaRsbsy4","title":"Caillou Takes a Bath | NEW | Fun for Kids | Videos for Toddlers | Full Episode | Cartoon movie","title_short":"Caillou Takes a Bath","duration":"34:20","thumbnail":"https://i.ytimg.com/vi/SNaAaRsbsy4/hqdefault.jpg","embed_allowed":null,"why_ko":"목욕을 주제로 한 긴 편(34분). 목욕을 싫어하는 시기에 여러 번 보여주기 좋아요."}]},{"no":13,"set":"타공 보드북","set_order":5,"title":"Play Time!","title_ko":"놀이 시간","theme_ko":"놀이·놀이터·블록","guide_ko":"이불로 집 만들어주기 전에 '까이유는 이렇게 놀았대' 하고 한 장면만 보여주세요. 놀이 아이디어를 훔쳐가는 게 제일 빨라요.","videos":[{"role":"main","video_id":"7wubcCnL2Qw","url":"https://www.youtube.com/watch?v=7wubcCnL2Qw","title":"Caillou Builds a Fort | Caillou Cartoon","title_short":"Caillou Builds a Fort","duration":"18:36","thumbnail":"https://i.ytimg.com/vi/7wubcCnL2Qw/hqdefault.jpg","embed_allowed":null,"why_ko":"집(요새)을 만드는 놀이 이야기. 이불·박스 놀이로 바로 이어가기 좋아요."},{"role":"alt","video_id":"SV3A9OpJ3SE","url":"https://www.youtube.com/watch?v=SV3A9OpJ3SE","title":"Caillou Full Episodes | Caillou at the Playground | Cartoon Movie | WATCH ONLINE | Cartoons for Kids","title_short":"Caillou at the Playground","duration":"1:22:27","thumbnail":"https://i.ytimg.com/vi/SV3A9OpJ3SE/hqdefault.jpg","embed_allowed":null,"why_ko":"놀이터 모음(1시간 22분). 주말 오전에 틀어두기 좋아요."}]},{"no":14,"set":"타공 보드북","set_order":5,"title":"That Smells Good!","title_ko":"냄새 좋다!","theme_ko":"요리·냄새·음식 만들기","guide_ko":"쿠키 굽는 날 같이 보세요. 영상 속 쿠키처럼 실제로 반죽 하나 같이 만들어주면 '냄새 좋다!'가 몸으로 남아요.","videos":[{"role":"main","video_id":"ItRset_OVfc","url":"https://www.youtube.com/watch?v=ItRset_OVfc","title":"Caillou - Caillou Makes Cookies (S01E01) | Cartoon for Kids","title_short":"Caillou - Caillou Makes Cookies (S01E01)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/ItRset_OVfc/hqdefault.jpg","embed_allowed":null,"why_ko":"까이유가 쿠키를 만드는 클래식 1화. 요리 냄새 주제에 가장 잘 맞는 5분 에피소드예요."},{"role":"alt","video_id":"uGywwIYJ8eY","url":"https://www.youtube.com/watch?v=uGywwIYJ8eY","title":"Caillou and Baking | Caillou Cartoon","title_short":"Caillou and Baking","duration":"21:54","thumbnail":"https://i.ytimg.com/vi/uGywwIYJ8eY/hqdefault.jpg","embed_allowed":null,"why_ko":"베이킹 이야기 모음. 부엌에서 같이 볼 때 틀어두기 좋아요."}]},{"no":15,"set":"타공 보드북","set_order":5,"title":"My Favorite Colors!","title_ko":"내가 좋아하는 색","theme_ko":"색깔","guide_ko":"크레파스 세 개만 꺼내서 '무슨 색 좋아?' 물어보고, 영상에서 색이 나올 때마다 그 색 크레파스를 아이 손에 쥐여주세요.","videos":[{"role":"main","video_id":"e1XV8ThlYXU","url":"https://www.youtube.com/watch?v=e1XV8ThlYXU","title":"Caillou - Caillou's Colours (S01E32) | Cartoon for Kids","title_short":"Caillou - Caillou's Colours (S01E32)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/e1XV8ThlYXU/hqdefault.jpg","embed_allowed":null,"why_ko":"제목이 'Caillou's Colours'인 클래식 5분 에피소드라 색깔 주제에 바로 맞아요."},{"role":"alt","video_id":"2NtKRzGgVbE","url":"https://www.youtube.com/watch?v=2NtKRzGgVbE","title":"Caillou Loves to Paint | Caillou - WildBrain","title_short":"Caillou Loves to Paint","duration":"36:44","thumbnail":"https://i.ytimg.com/vi/2NtKRzGgVbE/hqdefault.jpg","embed_allowed":null,"why_ko":"그림 그리기·색칠 모음. 물감 놀이 준비할 때 틀어두면 좋아요."}]},{"no":16,"set":"타공 보드북","set_order":5,"title":"Look At Me!","title_ko":"나를 봐!","theme_ko":"옷 입기·변장·몸","guide_ko":"옷 입는 시간에 틀어주고 '혼자 입었네!' 하고 칭찬해 주세요. 영상처럼 엄마 옷 입고 거울 앞에 서면 '나를 봐!' 놀이가 완성돼요.","videos":[{"role":"main","video_id":"5f83MPjwg6E","url":"https://www.youtube.com/watch?v=5f83MPjwg6E","title":"Caillou - Caillou Gets Dressed (S01E15) | Videos For Kids","title_short":"Caillou - Caillou Gets Dressed (S01E15)","duration":"5:03","thumbnail":"https://i.ytimg.com/vi/5f83MPjwg6E/hqdefault.jpg","embed_allowed":null,"why_ko":"옷 입기(gets dressed)가 주제인 클래식 5분 에피소드. 아침 준비 시간에 딱 맞아요."},{"role":"alt","video_id":"NIhbfdgdX6c","url":"https://www.youtube.com/watch?v=NIhbfdgdX6c","title":"Caillou and the Dress Up Day | Caillou Cartoon","title_short":"Caillou and the Dress Up Day","duration":"16:04","thumbnail":"https://i.ytimg.com/vi/NIhbfdgdX6c/hqdefault.jpg","embed_allowed":null,"why_ko":"변장하는 날 이야기. 옷장 열고 변장놀이로 이어가기 좋아요."}]}],"playlists":[{"name":"Caillou's New Adventures Season 1 | Caillou Cartoons","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUs0hHi8BUwLfManjZhaM2yq","playlist_id":"PL8XvIF6dDmUs0hHi8BUwLfManjZhaM2yq","video_count":30,"kind":"시즌","note":"3D 리부트 'New Adventures' 1번째 시즌. 2016~2017년 업로드.","sample_episodes":[{"video_id":"bTcO1-LZQS4","title":"Caillou 2016 New Season | Full Episode | Caillou At The Market | Videos For Kids","url":"https://www.youtube.com/watch?v=bTcO1-LZQS4"},{"video_id":"HQhXT1Nhasc","title":"Funny Animated cartoons Kids | Caillou at the DENTIST | WATCH CARTOONS ONLINE | Cartoon for Children","url":"https://www.youtube.com/watch?v=HQhXT1Nhasc"},{"video_id":"cGo60pp_9IM","title":"NEW! CAILLOU GOES TO THE BEACH | Funny Animated Videos For Kids","url":"https://www.youtube.com/watch?v=cGo60pp_9IM"}]},{"name":"Caillou's New Adventures Season 2 | Caillou Cartoons","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUtQaG2CuqNDIiMpDtZ9yPP0","playlist_id":"PL8XvIF6dDmUtQaG2CuqNDIiMpDtZ9yPP0","video_count":30,"kind":"시즌","note":"2018년 업로드.","sample_episodes":[{"video_id":"GPy5bdeWzw8","title":"★NEW★ CAILLOU LEARNS SOCCER - CARTOON FOOTBALL SPECIAL 2018 -  - Cartoon Movie","url":"https://www.youtube.com/watch?v=GPy5bdeWzw8"},{"video_id":"xzUc7c-yHQ8","title":"★NEW★ Caillou and the FOOD FAIR | Funny Animated cartoon for Kids | Cartoon Caillou l Cartoon Movie","url":"https://www.youtube.com/watch?v=xzUc7c-yHQ8"},{"video_id":"iWR_5lG7_fE","title":"★NEW★ CAILLOU LEARNS TO SWIM | Funny Animated cartoon for Kids | Cartoon Caillou l Cartoon Movie","url":"https://www.youtube.com/watch?v=iWR_5lG7_fE"}]},{"name":"Caillou's New Adventures Season 3 | Caillou Cartoons","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUuNIGVAC9as2Q0f7Ygvjnz5","playlist_id":"PL8XvIF6dDmUuNIGVAC9as2Q0f7Ygvjnz5","video_count":30,"kind":"시즌","note":"2020~2021년 업로드. 위 3개 중 'World Book Day'는 'Caillou Reading' 재생목록에도 들어 있어요.","sample_episodes":[{"video_id":"ognISfvzWog","title":"Caillou and the World Book Day | Caillou Cartoon","url":"https://www.youtube.com/watch?v=ognISfvzWog"},{"video_id":"wiaDJYBpt8A","title":"Caillou and Rosie's Birthday | Caillou Cartoon","url":"https://www.youtube.com/watch?v=wiaDJYBpt8A"},{"video_id":"5BrZr8595j8","title":"Caillou's Beach Day | Caillou Cartoon","url":"https://www.youtube.com/watch?v=5BrZr8595j8"}]},{"name":"Caillou's New Adventures Season 4 | Caillou Cartoons","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUvW0v9B5zkeGVHMBKp5LG_F","playlist_id":"PL8XvIF6dDmUvW0v9B5zkeGVHMBKp5LG_F","video_count":30,"kind":"시즌","note":"2021~2022년 업로드. 'Caillou Builds a Fort'는 13번 책(Play Time!) 추천 영상이에요.","sample_episodes":[{"video_id":"7wubcCnL2Qw","title":"Caillou Builds a Fort | Caillou Cartoon","url":"https://www.youtube.com/watch?v=7wubcCnL2Qw"},{"video_id":"2BOaBOHVVjE","title":"Caillou at the Dinosaur Museum | Caillou Cartoon","url":"https://www.youtube.com/watch?v=2BOaBOHVVjE"},{"video_id":"x6bcB0aRYLM","title":"Caillou goes Ice Skating | Caillou Cartoon","url":"https://www.youtube.com/watch?v=x6bcB0aRYLM"}]},{"name":"Caillou's New Adventures Season 5 | Caillou Cartoons","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUvajIH7pELi7_OQhtE5XP3c","playlist_id":"PL8XvIF6dDmUvajIH7pELi7_OQhtE5XP3c","video_count":30,"kind":"시즌","note":"2023년 업로드. 최신 시즌이라 화면이 가장 깔끔해요.","sample_episodes":[{"video_id":"_h-kb5JNYK8","title":"Pirate Adventure | Caillou Cartoon","url":"https://www.youtube.com/watch?v=_h-kb5JNYK8"},{"video_id":"XDBNLZVF-Uc","title":"Birthday Party | Caillou Cartoon","url":"https://www.youtube.com/watch?v=XDBNLZVF-Uc"},{"video_id":"JP3kfLgtt-A","title":"Babysitter | Caillou Cartoon","url":"https://www.youtube.com/watch?v=JP3kfLgtt-A"}]},{"name":"★NEW★ Caillou Season 2","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUsynvXOqRPGqb0OL26H-Jdk","playlist_id":"PL8XvIF6dDmUsynvXOqRPGqb0OL26H-Jdk","video_count":17,"kind":"시즌(클래식풍)","note":"재생목록 페이지에는 '동영상 17개'로 표시되지만 RSS 피드에는 14개만 노출됩니다(비공개 전환된 항목이 있는 것으로 보임).","sample_episodes":[{"video_id":"jw9E92XS6RA","title":"★NEW★🎃 CAILLOU AND HALLOWEEN 👻 Funny Animated Videos For Kids | Caillou Videos For Kids","url":"https://www.youtube.com/watch?v=jw9E92XS6RA"},{"video_id":"DYLbAPkKqWQ","title":"★NEW★👨‍✈️ CAILLOU TAKES A PLANE ✈️ Funny Animated Videos For Kids | Caillou Videos For Kids","url":"https://www.youtube.com/watch?v=DYLbAPkKqWQ"},{"video_id":"XzmY7WMYJf0","title":"Caillou and the Wedding | Caillou Cartoon","url":"https://www.youtube.com/watch?v=XzmY7WMYJf0"}]},{"name":"Caillou Reading","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUuyW3Tg1lzzqgwTSzf8CKmd","playlist_id":"PL8XvIF6dDmUuyW3Tg1lzzqgwTSzf8CKmd","video_count":3,"kind":"테마(책·독서)","note":"보드북 16권과 가장 결이 가까운 재생목록이에요. '책 읽는 아이'로 이어가기 좋습니다.","sample_episodes":[{"video_id":"ognISfvzWog","title":"Caillou and the World Book Day | Caillou Cartoon","url":"https://www.youtube.com/watch?v=ognISfvzWog"},{"video_id":"G5-MyFrjjqA","title":"Caillou's School Books | Caillou Cartoon","url":"https://www.youtube.com/watch?v=G5-MyFrjjqA"},{"video_id":"bVgO4H5k7Gs","title":"Caillou and the Book Shop | Caillou Cartoon","url":"https://www.youtube.com/watch?v=bVgO4H5k7Gs"}]},{"name":"Caillou Songs","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUuYVVcaSm6b-YvMzun35WP4","playlist_id":"PL8XvIF6dDmUuYVVcaSm6b-YvMzun35WP4","video_count":6,"kind":"테마(노래)","note":"짧은 노래 영상 모음. 양치·기분·안전처럼 생활 습관과 붙이기 좋아요.","sample_episodes":[{"video_id":"L5Ny94v_-NA","title":"BRUSH OUR TEETH SONG | CAILLOU SONG | Videos for Toddlers | Full Episodes | Cartoon Movie","url":"https://www.youtube.com/watch?v=L5Ny94v_-NA"},{"video_id":"4CvFKldJkmQ","title":"Caillou Feelings Song | Caillou Cartoon","url":"https://www.youtube.com/watch?v=4CvFKldJkmQ"},{"video_id":"LndDgTnnkV0","title":"Caillou Safety Song | Caillou Cartoon","url":"https://www.youtube.com/watch?v=LndDgTnnkV0"}]},{"name":"Sing with Caillou! ♫","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUu37mlYeii4LIvkJGmRb2I6","playlist_id":"PL8XvIF6dDmUu37mlYeii4LIvkJGmRb2I6","video_count":13,"kind":"테마(노래)","note":"고전 까이유 노래 모음. 'Cookies!'는 14번 책(That Smells Good!)과 이어서 틀기 좋아요.","sample_episodes":[{"video_id":"t8jN8e0FfDk","title":"Caillou Song: Me Me Boy | Cartoon for Kids","url":"https://www.youtube.com/watch?v=t8jN8e0FfDk"},{"video_id":"GrhYZQv5g-E","title":"Caillou Song: Cookies! | Cartoon for Kids","url":"https://www.youtube.com/watch?v=GrhYZQv5g-E"},{"video_id":"7GMdc8kio6g","title":"Caillou Song: A Time To Share | Videos For Kids","url":"https://www.youtube.com/watch?v=7GMdc8kio6g"}]},{"name":"Learn along with Caillou","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUvq2eXTxnTpLpMgaxBmrOk5","playlist_id":"PL8XvIF6dDmUvq2eXTxnTpLpMgaxBmrOk5","video_count":7,"kind":"테마(학습)","note":"숫자·동요 위주. 8번 책(One or Many)과 함께 보기 좋아요.","sample_episodes":[{"video_id":"e3oQbO9Bz0M","title":"Learn Numbers with Caillou | Caillou can count from 1 to10 | WATCH ONLINE | Songs for kids","url":"https://www.youtube.com/watch?v=e3oQbO9Bz0M"},{"video_id":"M2nXpl1Q-LQ","title":"Nursery Rhymes for Kids | Caillou all around the world | WATCH ONLINE | Songs for kids","url":"https://www.youtube.com/watch?v=M2nXpl1Q-LQ"},{"video_id":"-Ot8R1M-6j0","title":"Twinkle Twinkle Little Star with Caillou | Funny Animated Videos For Kids | Nursery Rhymes | Songs","url":"https://www.youtube.com/watch?v=-Ot8R1M-6j0"}]},{"name":"Rosie VS Caillou","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUtl2n9mz1mdG6qF2jRBsoov","playlist_id":"PL8XvIF6dDmUtl2n9mz1mdG6qF2jRBsoov","video_count":11,"kind":"테마(남매)","note":"형제 자매 갈등·화해 이야기. 9번 책(My Birth) 뒤에 이어 보여주기 좋아요.","sample_episodes":[{"video_id":"KIGCNz79w9E","title":"Caillou fights with Rosie | Caillou Cartoon","url":"https://www.youtube.com/watch?v=KIGCNz79w9E"},{"video_id":"cBeu1jEUs5g","title":"Rosie's Haircut | Caillou Cartoon","url":"https://www.youtube.com/watch?v=cBeu1jEUs5g"},{"video_id":"BP_yIiL8Cr8","title":"Caillou and Rosie at the Dentist | Caillou Cartoon","url":"https://www.youtube.com/watch?v=BP_yIiL8Cr8"}]},{"name":"Caillou's Kind Adventures","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUv6RuYxrSBz9SjLHxxoQ8Hw","playlist_id":"PL8XvIF6dDmUv6RuYxrSBz9SjLHxxoQ8Hw","video_count":12,"kind":"테마(인성)","note":"Kindness.org와 함께 만든 친절 교육 시리즈(2021~). 8살 첫째에게도 좋아요.","sample_episodes":[{"video_id":"geoyvlQWgTE","title":"Caillou’s Kind Party | Caillou + Kindness.org Cartoon","url":"https://www.youtube.com/watch?v=geoyvlQWgTE"},{"video_id":"SzXZW5RfNYE","title":"Caillou and the Kind Challenge | Caillou + Kindness.org Cartoon","url":"https://www.youtube.com/watch?v=SzXZW5RfNYE"},{"video_id":"40_Dd7j8AN4","title":"Doctor Caillou | Caillou Cartoon","url":"https://www.youtube.com/watch?v=40_Dd7j8AN4"}]},{"name":"Caillou's Friends","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUsgDBQ_IXPSTBGS_l4meWIf","playlist_id":"PL8XvIF6dDmUsgDBQ_IXPSTBGS_l4meWIf","video_count":24,"kind":"테마(친구)","note":"친구·발렌타인 등 관계 이야기 모음.","sample_episodes":[{"video_id":"KO1HgG0RQJE","title":"Animated Cartoons | Caillou Full Episodes HOUR LONG Caillou goes to School","url":"https://www.youtube.com/watch?v=KO1HgG0RQJE"},{"video_id":"cx_uWkrQq4A","title":"Cartoon Caillou | Caillou's Friends | Videos For Kids","url":"https://www.youtube.com/watch?v=cx_uWkrQq4A"},{"video_id":"63e6g1h2Jvo","title":"Funny Animated cartoons Kids | Caillou's Valentine | WATCH CARTOONS ONLINE | Cartoon for Children","url":"https://www.youtube.com/watch?v=63e6g1h2Jvo"}]},{"name":"Caillou Clips!","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUumyubGUo5Y-7aCIUmORq15","playlist_id":"PL8XvIF6dDmUumyubGUo5Y-7aCIUmORq15","video_count":40,"kind":"테마(짧은 클립)","note":"3~4분짜리 짧은 클립 모음. 집중 시간이 짧은 29개월에게 가장 실용적이에요.","sample_episodes":[{"video_id":"tytEzyk220w","title":"Funny Animated cartoon | Caillou Hates Vegetables | WATCH CARTOON ONLINE | Cartoon for Children","url":"https://www.youtube.com/watch?v=tytEzyk220w"},{"video_id":"CmFSeeGY958","title":"Funny Animated cartoon |  Rosie Bothers Caillou | WATCH CARTOON ONLINE | Cartoon for Children","url":"https://www.youtube.com/watch?v=CmFSeeGY958"},{"video_id":"8004UPIsgQw","title":"Funny Animated cartoon |  Caillou Loves Halloween | WATCH CARTOON ONLINE | Cartoon for Children","url":"https://www.youtube.com/watch?v=8004UPIsgQw"}]},{"name":"Caillou Stop Motion","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUtcATiqItY_FNuUVUN8IHBP","playlist_id":"PL8XvIF6dDmUtcATiqItY_FNuUVUN8IHBP","video_count":110,"kind":"테마(스톱모션)","note":"장난감 인형으로 만든 스톱모션. 실사감이 있어서 영상 거부하는 아이에게 시도해 볼 만해요.","sample_episodes":[{"video_id":"JgTbF05edtM","title":"Funny Animated cartoons Kids | Leo's Birthay | WATCH ONLINE | Caillou Stop Motion","url":"https://www.youtube.com/watch?v=JgTbF05edtM"},{"video_id":"1gmVaUfjJLA","title":"Funny Animated cartoon Kids | Caillou's Messy Room | WATCH ONLINE | Caillou Stop Motion Cartoons","url":"https://www.youtube.com/watch?v=1gmVaUfjJLA"},{"video_id":"oGjENLiTdDc","title":"Funny Animated Cartoon | Caillou bakes a cake for Leo | WATCH ONLINE | Caillou Stop Motion","url":"https://www.youtube.com/watch?v=oGjENLiTdDc"}]},{"name":"New Caillou Webisodes | Animated Cartoons for Kids","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUtE3cHtvTPANX678A4qScr7","playlist_id":"PL8XvIF6dDmUtE3cHtvTPANX678A4qScr7","video_count":209,"kind":"테마(웹에피소드)","note":"2016년 이후 웹 전용 에피소드 모음(209개). 짧은 편이 많아 골라 보기 좋아요.","sample_episodes":[{"video_id":"QgL0olAE2Hs","title":"Funny Animated cartoons Kids 🍴 Caillou's Favourite Lunch 🍴 WATCH ONLINE | Cartoons for Children","url":"https://www.youtube.com/watch?v=QgL0olAE2Hs"},{"video_id":"E2wmC0zhTaI","title":"A Cake for Caillou | Funny Animated Videos For Kids","url":"https://www.youtube.com/watch?v=E2wmC0zhTaI"},{"video_id":"fD6TKFbxHyw","title":"Doctor Caillou | Fun for Kids | Videos for Toddlers | Family Fun | Full Episode","url":"https://www.youtube.com/watch?v=fD6TKFbxHyw"}]},{"name":"Back to School with Caillou | Caillou Cartoon","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUsop3GDSSG5nQCjhPzVdJ7p","playlist_id":"PL8XvIF6dDmUsop3GDSSG5nQCjhPzVdJ7p","video_count":14,"kind":"테마(학교)","note":"8살 첫째(초등)와 함께 보기 좋은 학교 이야기 모음.","sample_episodes":[{"video_id":"yvpEgB9Vglk","title":"★ NEW ★ 🎒 Caillou Goes Back to School 🍌 Funny Animated Caillou | Cartoons for kids | Caillou","url":"https://www.youtube.com/watch?v=yvpEgB9Vglk"},{"video_id":"gMrUpvmkQ6M","title":"Caillou - BACK TO SCHOOL - Borrowed Book  (S05E20) | Cartoon for Kids | Funny Animated cartoons","url":"https://www.youtube.com/watch?v=gMrUpvmkQ6M"},{"video_id":"RQ2_JotymzM","title":"Caillou and the Talent Show | Caillou Cartoon","url":"https://www.youtube.com/watch?v=RQ2_JotymzM"}]},{"name":"★ Caillou Classic - Christmas Episodes ★","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUuQxkx66l-hu6pCiIskOAPo","playlist_id":"PL8XvIF6dDmUuQxkx66l-hu6pCiIskOAPo","video_count":5,"kind":"테마(크리스마스)","note":"12월 시즌이라 지금 시점에 노출하기 좋아요.","sample_episodes":[{"video_id":"rG9IyHqfBNg","title":"Caillou's Holiday Movie - Full Version | Cartoon for Kids","url":"https://www.youtube.com/watch?v=rG9IyHqfBNg"},{"video_id":"RWYrDF3TJvU","title":"CAILLOU WAITS FOR CHRISTMAS | Cartoons for kids | Funny Animated | Caillou Holiday Movie","url":"https://www.youtube.com/watch?v=RWYrDF3TJvU"},{"video_id":"SkxEl2MLfMs","title":"Caillou | 🌟 Caillou builds a Snowman 🌟  | Christmas  | #CaillouHolidayFun","url":"https://www.youtube.com/watch?v=SkxEl2MLfMs"}]},{"name":"★ 𝐶𝐴𝐼𝐿𝐿𝑂𝑈 𝐶𝐻𝑅𝐼𝑆𝑇𝑀𝐴𝑆 𝑆𝑃𝐸𝐶𝐼𝐴𝐿𝑆 ★","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUt1VZX6W2iQBDE6bYuJNr8_","playlist_id":"PL8XvIF6dDmUt1VZX6W2iQBDE6bYuJNr8_","video_count":4,"kind":"테마(크리스마스)","note":"페이지 표시 4개 / 피드 노출 3개.","sample_episodes":[{"video_id":"FpBRoSay1yc","title":"★NEW★ Caillou and the Snow Day (◠‿◠) | Caillou Videos For Kids","url":"https://www.youtube.com/watch?v=FpBRoSay1yc"},{"video_id":"0cjQLDDN6so","title":"NEW! CAILLOU HOLIDAY SPECIAL | Videos For Kids","url":"https://www.youtube.com/watch?v=0cjQLDDN6so"}]},{"name":"CAILLOU NEW ONLY ON PEACOCK","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUt9ApOliCnR-WVN00NwIJXX","playlist_id":"PL8XvIF6dDmUt9ApOliCnR-WVN00NwIJXX","video_count":8,"kind":"테마(신작)","note":"Peacock 독점 신작(숏폼 형태).","sample_episodes":[{"video_id":"oTvLdtR3QIQ","title":"Superhero comes to Help | Caillou Cartoon | New on Peacock","url":"https://www.youtube.com/watch?v=oTvLdtR3QIQ"},{"video_id":"BAYNYZYkmIY","title":"Space Adventure | Caillou Cartoon | New on Peacock","url":"https://www.youtube.com/watch?v=BAYNYZYkmIY"},{"video_id":"VRPFTExufUY","title":"The Lost City | Caillou Cartoon | New on Peacock","url":"https://www.youtube.com/watch?v=VRPFTExufUY"}]},{"name":"Caillou's Valentine's day","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUuXN4xfi_DAio3Xsqgpx-QW","playlist_id":"PL8XvIF6dDmUuXN4xfi_DAio3Xsqgpx-QW","video_count":24,"kind":"테마(기념일)","note":"페이지 표시 24개 / 피드 노출 14개.","sample_episodes":[{"video_id":"x4RfaDy0F4A","title":"Funny Animated cartoons Kid | Caillou's VALENTINE COMPILATION | WATCH ONLINE | Videos For Kids","url":"https://www.youtube.com/watch?v=x4RfaDy0F4A"},{"video_id":"J7IiyhojjSI","title":"Cartoon Caillou | Caillou gets ready for Valentines Day | Best of 2017 | Cartoon movie","url":"https://www.youtube.com/watch?v=J7IiyhojjSI"},{"video_id":"A28aaypVDEg","title":"Animated Funny Valentines Cartoons | Cartoon Caillou | Caillou's first Love | Videos For Kids","url":"https://www.youtube.com/watch?v=A28aaypVDEg"}]},{"name":"Caillou Best of 2017","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUtP4GOG8BrkbEccMeULy-B-","playlist_id":"PL8XvIF6dDmUtP4GOG8BrkbEccMeULy-B-","video_count":7,"kind":"테마(모음)","note":"","sample_episodes":[{"video_id":"FWAI1JdIj7I","title":"NEW! CAILLOU GOES TO THE BEACH | Videos For Kids | Cartoon movie","url":"https://www.youtube.com/watch?v=FWAI1JdIj7I"},{"video_id":"iBlyeySBYFA","title":"Funny Animated cartoons Kids | Caillou at the DENTIST | WATCH CARTOONS ONLINE | Cartoon movie","url":"https://www.youtube.com/watch?v=iBlyeySBYFA"},{"video_id":"7b1Z-JojcsE","title":"Funny Animated cartoon Kid | Caillou at the restaurant | WATCH CARTOON ONLINE | Cartoon for Children","url":"https://www.youtube.com/watch?v=7b1Z-JojcsE"}]},{"name":"Thanksgiving with Caillou","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUuM6Cn3f3M-j4zKZDt1LfJt","playlist_id":"PL8XvIF6dDmUuM6Cn3f3M-j4zKZDt1LfJt","video_count":2,"kind":"테마(기념일)","note":"","sample_episodes":[{"video_id":"Uy6X_x7MDUE","title":"Caillou | Special Thanksgiving Compilation | Full Episodes | #CaillouHolidayFun | Videos For Kids","url":"https://www.youtube.com/watch?v=Uy6X_x7MDUE"},{"video_id":"4dFgECubcRc","title":"Caillou S02 E74 I One, Two, Boom! / Out of the Woods / House Paint / Caillou's Thanksgiving","url":"https://www.youtube.com/watch?v=4dFgECubcRc"}]},{"name":"Learn Football with Caillou - CARTOON FOOTBALL SPECIAL 2018 - Cartoons for children - Cartoon Movie","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUvNn5iKyqP8l0JNcvJSWgCl","playlist_id":"PL8XvIF6dDmUvNn5iKyqP8l0JNcvJSWgCl","video_count":13,"kind":"테마(스포츠)","note":"","sample_episodes":[{"video_id":"GPy5bdeWzw8","title":"★NEW★ CAILLOU LEARNS SOCCER - CARTOON FOOTBALL SPECIAL 2018 -  - Cartoon Movie","url":"https://www.youtube.com/watch?v=GPy5bdeWzw8"},{"video_id":"PHHJwlXTslU","title":"Caillou Gets Dirty | Football cartoon | Caillou soccer | Full Episode | Cartoon movie 2018","url":"https://www.youtube.com/watch?v=PHHJwlXTslU"},{"video_id":"HL5rdIzed-4","title":"Caillou plays football Stop Motion | Cartoon soccer | CAILLOU FOOTBALL | Videos For Kids","url":"https://www.youtube.com/watch?v=HL5rdIzed-4"}]},{"name":"🏅 Caillou Goes for Gold!  ⚽ 🏀 🏈","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUsAZ7TWTc0GG7b7AdTHnL2s","playlist_id":"PL8XvIF6dDmUsAZ7TWTc0GG7b7AdTHnL2s","video_count":8,"kind":"테마(스포츠)","note":"클래식 5분 에피소드(S0xExx)가 섞여 있어 '클래식 목록' 대용으로도 쓸 수 있어요.","sample_episodes":[{"video_id":"QQsURVOkqCI","title":"Caillou - Caillou Learns to Swim  (S01E35) | Videos For Kids","url":"https://www.youtube.com/watch?v=QQsURVOkqCI"},{"video_id":"_rxnKnLgUxo","title":"Caillou - Caillou Tries Karate  (S03E01) | Videos For Kids","url":"https://www.youtube.com/watch?v=_rxnKnLgUxo"},{"video_id":"6fgtli8JkA4","title":"Caillou - Caillou's New Shoes  (S01E26) | Videos For Kids","url":"https://www.youtube.com/watch?v=6fgtli8JkA4"}]},{"name":"Cartoon Caillou full episodes in english ♥♥ Cartoon Caillou Cartoon English 2017","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUtrEx3QMmt3JfP55jnWc4xM","playlist_id":"PL8XvIF6dDmUtrEx3QMmt3JfP55jnWc4xM","video_count":67,"kind":"모음(대형)","note":"1시간 단위 모음이 많아 '틀어두기'용.","sample_episodes":[{"video_id":"G_jWXZw2R3A","title":"★ NEW ★ Caillou Visits The Aquarium 🐠 Cartoons For Kids | Caillou - WildBrain","url":"https://www.youtube.com/watch?v=G_jWXZw2R3A"},{"video_id":"cpXEMEAw3Bs","title":"CAILLOU 1 HOUR Full Episodes | Caillou the Policeman | Videos For Kids | Cartoon movie","url":"https://www.youtube.com/watch?v=cpXEMEAw3Bs"},{"video_id":"D6yCINJKE_4","title":"ᴴᴰ BEST ✓ CAILLOU 1 Hour Compilation | Calling Dr. Caillou | Cartoons for Kids | Cartoon movie","url":"https://www.youtube.com/watch?v=D6yCINJKE_4"}]},{"name":"Funny Animated Cartoons for Kids | Caillou Full Episodes and Compilations","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUs4bjs3qMbX7coPsqCCcGHu","playlist_id":"PL8XvIF6dDmUs4bjs3qMbX7coPsqCCcGHu","video_count":1573,"kind":"모음(대형)","note":"채널 최대 규모 모음집. 앱에서 '전체 보기' 링크로만 쓰는 걸 권해요.","sample_episodes":[{"video_id":"vwx5f38K8qA","title":"Caillou the Chef | Caillou Cartoon","url":"https://www.youtube.com/watch?v=vwx5f38K8qA"},{"video_id":"uPVdFMWGW2I","title":"Caillou's Airplane | Caillou Cartoon","url":"https://www.youtube.com/watch?v=uPVdFMWGW2I"},{"video_id":"o9xzY5mlkV8","title":"Caillou Goes to a Party | Caillou Cartoon","url":"https://www.youtube.com/watch?v=o9xzY5mlkV8"}]},{"name":"Caillou Full Episodes: New Videos!","url":"https://www.youtube.com/playlist?list=PL8XvIF6dDmUthT7Q6fVQjnTgHKFJU1nS1","playlist_id":"PL8XvIF6dDmUthT7Q6fVQjnTgHKFJU1nS1","video_count":1577,"kind":"모음(대형)","note":"위 모음집과 내용이 거의 겹칩니다(같은 최신 영상).","sample_episodes":[{"video_id":"vwx5f38K8qA","title":"Caillou the Chef | Caillou Cartoon","url":"https://www.youtube.com/watch?v=vwx5f38K8qA"},{"video_id":"5T1NbQEhnMM","title":"Caillou and Running | Caillou Cartoon","url":"https://www.youtube.com/watch?v=5T1NbQEhnMM"},{"video_id":"_b3anmNKXXc","title":"Caillou and the Winter Activities | Caillou Cartoon","url":"https://www.youtube.com/watch?v=_b3anmNKXXc"}]}],"classic_episodes":[{"code":"S01E01","video_id":"ItRset_OVfc","title":"Caillou - Caillou Makes Cookies (S01E01) | Cartoon for Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=ItRset_OVfc"},{"code":"S01E03","video_id":"PO1vOxv82_M","title":"Caillou - Caillou Hates Vegetables (S01E03) | Videos For Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=PO1vOxv82_M"},{"code":"S01E11","video_id":"cngKXTjKP8I","title":"Caillou - Caillou Visits the Doctor (S01E11) | Videos For Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=cngKXTjKP8I"},{"code":"S01E12","video_id":"jo-FtXX5CsA","title":"Caillou - Big Brother Caillou (S01E12) | Cartoon for Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=jo-FtXX5CsA"},{"code":"S01E14","video_id":"NS-GlR6xE0o","title":"Caillou - Caillou in the Bathtub (S01E14) | Cartoon for Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=NS-GlR6xE0o"},{"code":"S01E15","video_id":"5f83MPjwg6E","title":"Caillou - Caillou Gets Dressed (S01E15) | Videos For Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=5f83MPjwg6E"},{"code":"S01E18","video_id":"34qTgkX5ZRw","title":"Caillou - Caillou's Hiding Place (S01E18) | Videos For Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=34qTgkX5ZRw"},{"code":"S01E23","video_id":"_K134-C9j1k","title":"Caillou - Caillou Goes to the Zoo (S01E23) | Videos For Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=_K134-C9j1k"},{"code":"S01E26","video_id":"6fgtli8JkA4","title":"Caillou - Caillou's New Shoes (S01E26) | Videos For Kids","duration":"(미확인)","url":"https://www.youtube.com/watch?v=6fgtli8JkA4"},{"code":"S01E32","video_id":"e1XV8ThlYXU","title":"Caillou - Caillou's Colours (S01E32) | Cartoon for Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=e1XV8ThlYXU"},{"code":"S01E35","video_id":"QQsURVOkqCI","title":"Caillou - Caillou Learns to Swim (S01E35) | Videos For Kids","duration":"(미확인)","url":"https://www.youtube.com/watch?v=QQsURVOkqCI"},{"code":"S01E58","video_id":"EH3GyZZ9gkE","title":"Caillou - Caillou Goes Birdwatching (S01E58) | Videos For Kids","duration":"5:03","url":"https://www.youtube.com/watch?v=EH3GyZZ9gkE"},{"code":"S01E61","video_id":"Zgnx5hSzjUk","title":"Caillou - Caillou's Big Kick (S01E61) | Cartoon for Kids","duration":"(미확인)","url":"https://www.youtube.com/watch?v=Zgnx5hSzjUk"},{"code":"S02E02","video_id":"qla63P4Znwo","title":"Caillou - The Treasure Chest (S02E02) | Videos For Kids","duration":"22:39","url":"https://www.youtube.com/watch?v=qla63P4Znwo"},{"code":"S02E08","video_id":"xmMbZsA9lLA","title":"Caillou - Pumpkin Patch Kid (S02E08) | Videos For Kids","duration":"22:38","url":"https://www.youtube.com/watch?v=xmMbZsA9lLA"},{"code":"S03E01","video_id":"_rxnKnLgUxo","title":"Caillou - Caillou Tries Karate (S03E01) | Videos For Kids","duration":"(미확인)","url":"https://www.youtube.com/watch?v=_rxnKnLgUxo"},{"code":"S03E13","video_id":"r37mZgA9UnI","title":"Caillou - Where I Live (S03E13) | Videos For Kids","duration":"22:39","url":"https://www.youtube.com/watch?v=r37mZgA9UnI"},{"code":"S04E01","video_id":"PpNj1bScLec","title":"Caillou - Where's Gilbert? (S04E01) | Videos For Kids","duration":"23:38","url":"https://www.youtube.com/watch?v=PpNj1bScLec"},{"code":"S04E12","video_id":"vjGlvMasrVg","title":"Caillou - A Present for Mommy (S04E12) | Videos For Kids","duration":"23:38","url":"https://www.youtube.com/watch?v=vjGlvMasrVg"},{"code":"S04E16","video_id":"cVp0BDOJR2w","title":"Caillou - Caillou's Surprise (S04E16) | Cartoon for Kids","duration":"23:38","url":"https://www.youtube.com/watch?v=cVp0BDOJR2w"},{"code":"S05E05","video_id":"W94dTqvJ-Uk","title":"Caillou - Big Kid Caillou (S05E05) | Cartoon for Kids","duration":"22:51","url":"https://www.youtube.com/watch?v=W94dTqvJ-Uk"},{"code":"S05E20","video_id":"gMrUpvmkQ6M","title":"Caillou - BACK TO SCHOOL - Borrowed Book (S05E20) | Cartoon for Kids | Funny Animated cartoons","duration":"(미확인)","url":"https://www.youtube.com/watch?v=gMrUpvmkQ6M"},{"code":"S05E23","video_id":"1PCIKK6mQpg","title":"Caillou - Daddy's Puzzles (S05E23) | Cartoon for Kids","duration":"22:48","url":"https://www.youtube.com/watch?v=1PCIKK6mQpg"}],"channel":{"handle":"@caillou","name":"Caillou - WildBrain","url":"https://www.youtube.com/@caillou","channel_id":"UC4yQCVlLhTmOqX5kUkAGr0g","verified":"채널 페이지에 '인증됨' 배지 확인","subscribers":"구독자 367만명","video_count":"동영상 3.1천개","checked_at":"2026-11-29 (KST)"}};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toSec = (d) => { const m = String(d || '').match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/); if (!m) return null; return m[3] ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]); };
+
+const junkSeg = /^(videos? for kids|watch cartoons? online|cartoon for (kids|children)|funny animated( cartoons?| cartoon)?|cartoon movie|full episode|best of \d{4}|videos for toddlers)$/i;
+function cleanTitle(t) {
+  let s = String(t || '').replace(/^Caillou\s*-\s*/i, '').replace(/\s*\|\s*(cartoon for kids|videos for kids)\s*$/i, '');
+  const parts = s.split('|').map(x => x.trim()).filter(Boolean);
+  const kept = parts.filter(p => !junkSeg.test(p));
+  s = (kept.length ? kept : parts).join(' · ');
+  return s.replace(/\s*\((S\d{2}E\d{2})\)\s*/i, ' ').replace(/\s{2,}/g, ' ').trim();
+}
+function shortName(name) {
+  let s = String(name || '').replace(/\s*\|\s*Caillou Cartoons?\s*$/i, '').replace(/\s*\|\s*Animated Cartoons for Kids\s*$/i, '');
+  const m = s.match(/New Adventures Season (\d)/i);
+  if (m) return 'New Adventures S' + m[1];
+  return s;
+}
+function watchUrl(id) { return 'https://www.youtube.com/watch?v=' + id; }
+function playlistUrl(id) { return 'https://www.youtube.com/playlist?list=' + id; }
+function embedVideo(id) { return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&autoplay=1'; }
+function embedPlaylist(id) { return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + id + '&rel=0&playsinline=1&autoplay=1'; }
+
+/* ---------- sheet ---------- */
+const sheet = $('#sheet'), player = $('#player'), sTitle = $('#sheetTitle'), sMeta = $('#sheetMeta'), sKicker = $('#sheetKicker'), sOpen = $('#sheetOpen'), sExtra = $('#sheetExtra');
+let lastFocus = null;
+function openSheet(opts) {
+  lastFocus = document.activeElement;
+  sKicker.textContent = opts.kicker;
+  sTitle.textContent = opts.title;
+  sMeta.textContent = opts.meta || '';
+  sExtra.hidden = !opts.extra;
+  sExtra.innerHTML = opts.extra ? opts.extra : '';
+  sOpen.href = opts.href;
+  sOpen.innerHTML = (opts.hrefKind === 'playlist' ? '▶ 유튜브에서 재생목록 전체 보기' : '▶ 유튜브 앱에서 바로 열기') + ' <span class="ar">↗</span>';
+  const src = opts.embed;
+  player.innerHTML = '<iframe src="' + esc(src) + '" title="' + esc(opts.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>';
+  sheet.classList.add('on');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  sheet.classList.remove('on');
+  sheet.setAttribute('aria-hidden', 'true');
+  player.innerHTML = '<div class="ph">영상을 불러오는 중…</div>';
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$$('[data-close]').forEach(el => el.addEventListener('click', closeSheet));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet(); });
+
+function playVideo(v, kicker, extra) {
+  openSheet({
+    kicker: kicker || '영상',
+    title: v.title || cleanTitle(v.title_short) || '까이유 영상',
+    meta: [v.duration && v.duration !== '(미확인)' ? '재생 시간 ' + v.duration : '', '공식 @caillou'].filter(Boolean).join(' · '),
+    embed: embedVideo(v.video_id),
+    href: v.url || watchUrl(v.video_id),
+    extra: extra
+  });
+}
+function playPlaylist(p, kicker) {
+  openSheet({
+    kicker: kicker || '재생목록',
+    title: shortName(p.name),
+    meta: '영상 ' + p.video_count + '편 · 공식 @caillou',
+    embed: embedPlaylist(p.playlist_id),
+    href: p.url || playlistUrl(p.playlist_id),
+    hrefKind: 'playlist',
+    extra: p.note ? '<b>메모</b> · ' + esc(p.note) : ''
+  });
+}
+
+/* ---------- tab 0 : books ---------- */
+const sets = [];
+DATA.books.forEach(b => { if (!sets.some(s => s.name === b.set)) sets.push({ name: b.set, order: b.set_order, books: [] }); sets.find(s => s.name === b.set).books.push(b); });
+sets.sort((a, b) => a.order - b.order);
+const SET_LABEL = { '슬라이드북': '슬라이드북', '플랩 보드북': '플랩북', '빅 보드북': '빅보드북', '미니 보드북': '미니보드북', '타공 보드북': '타공북' };
+const SET_DESC = {
+  '슬라이드북': '밀고 당기며 무엇이 나올지 맞히는 책 — 질문하고 기다리는 놀이로 이어져요',
+  '플랩 보드북': '플랩을 열어 고르고 찾는 책 — 손가락으로 가리키며 놀기 좋아요',
+  '빅 보드북': '크게 펼쳐 보는 책 — 이야기 하나를 길게 따라가요',
+  '미니 보드북': '생활 습관 책 — 밥·목욕 시간에 딱 맞춰 한 편',
+  '타공 보드북': '구멍으로 들여다보는 책 — 색·냄새·옷 입기 놀이로 이어져요'
+};
+const isShort = (b) => { const s = toSec((b.videos.find(v => v.role === 'main') || {}).duration); return s !== null && s <= 360; };
+const shortCount = DATA.books.filter(isShort).length;
+$('#shortCnt').textContent = shortCount + '권';
+
+function bookCard(b) {
+  const main = b.videos.find(v => v.role === 'main') || b.videos[0];
+  const alt = b.videos.find(v => v.role === 'alt');
+  const setIdx = sets.findIndex(s => s.name === b.set);
+  const dur = main.duration && main.duration !== '(미확인)' ? main.duration : '';
+  const thumb = main.thumbnail || ('https://i.ytimg.com/vi/' + main.video_id + '/hqdefault.jpg');
+  return '<article class="card" data-book="' + b.no + '" data-search="' + esc([b.title, b.title_ko, b.theme_ko, b.set, SET_LABEL[b.set] || b.set].join(' ').toLowerCase()) + '">' +
+    '<div class="card-top">' +
+      '<span class="set-pill set-' + setIdx + '">' + esc(SET_LABEL[b.set] || b.set) + '</span>' +
+      (isShort(b) ? '<span class="short-pill" style="display:inline-flex">⏱ 5분 컷</span>' : '') +
+      '<span class="no">NO.' + String(b.no).padStart(2, '0') + '</span>' +
+    '</div>' +
+    '<h3>' + esc(b.title) + '</h3>' +
+    '<p class="ko">' + esc(b.title_ko) + '</p>' +
+    '<span class="theme">' + esc(b.theme_ko) + '</span>' +
+    '<button class="vbtn" data-vid="' + esc(main.video_id) + '" data-title="' + esc(main.title) + '" data-dur="' + esc(main.duration) + '" data-url="' + esc(main.url) + '">' +
+      '<span class="thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" width="108" height="61"><span class="play"><span>▶</span></span>' + (dur ? '<span class="dur">' + esc(dur) + '</span>' : '') + '</span>' +
+      '<span class="vinfo"><span class="vt">' + esc(cleanTitle(main.title)) + '</span><span class="vs"><span class="ok">대표 영상</span> · 공식 까이유</span></span>' +
+    '</button>' +
+    '<div class="guide"><span class="gi">💬</span><span class="gt"><span class="lbl">엄마 가이드</span>' + esc(b.guide_ko) + '</span></div>' +
+    (alt ? '<button class="alt" data-vid="' + esc(alt.video_id) + '" data-title="' + esc(alt.title) + '" data-dur="' + esc(alt.duration) + '" data-url="' + esc(alt.url) + '">' +
+      '<span class="al">대체</span><span class="at">' + esc(cleanTitle(alt.title)) + '</span><span class="ad">' + esc(alt.duration || '') + '</span><span class="al" style="background:transparent;border:none;color:#E0765A">▶</span>' +
+    '</button>' : '') +
+  '</article>';
+}
+
+function renderBooks() {
+  const q = $('#q').value.trim().toLowerCase();
+  const shortOnly = $('#shortFilter').getAttribute('aria-pressed') === 'true';
+  let shown = 0;
+  let html = '';
+  sets.forEach((s, i) => {
+    const list = s.books.filter(b => (!shortOnly || isShort(b)) && (!q || [b.title, b.title_ko, b.theme_ko, s.name, SET_LABEL[s.name] || ''].join(' ').toLowerCase().includes(q)));
+    if (!list.length) return;
+    shown += list.length;
+    html += '<section class="sec">' +
+      '<div class="sec-head"><span class="bar" style="background:' + ['#E5B94B', '#7FB58F', '#7BA3CC', '#A794CC', '#E0765A'][i % 5] + '"></span>' +
+      '<h2>' + esc(SET_LABEL[s.name] || s.name) + ' ' + s.books.length + '권</h2><span class="cnt">' + list.length + '권 보기</span></div>' +
+      (SET_DESC[s.name] ? '<p class="sec-desc">' + esc(SET_DESC[s.name]) + '</p>' : '') +
+      list.map(bookCard).join('') +
+    '</section>';
+  });
+  $('#bookList').innerHTML = html;
+  $('#bookEmpty').hidden = shown > 0;
+  const note = [];
+  note.push(shortOnly ? '⏱ 대표 영상이 6분 이내인 책만' : '보드북 16권 전체');
+  if (q) note.push('“' + $('#q').value.trim() + '” 검색 결과');
+  note.push(shown + '권');
+  $('#resultNote').textContent = note.join(' · ');
+}
+$('#q').addEventListener('input', () => { $('#qclear').classList.toggle('on', !!$('#q').value); renderBooks(); });
+$('#qclear').addEventListener('click', () => { $('#q').value = ''; $('#qclear').classList.remove('on'); renderBooks(); $('#q').focus(); });
+$('#shortFilter').addEventListener('click', () => {
+  const el = $('#shortFilter');
+  el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  renderBooks();
+});
+renderBooks();
+
+/* ---------- tab 1 : seasons + classics ---------- */
+const seasons = DATA.playlists.filter(p => p.kind === '시즌');
+const classicish = DATA.playlists.filter(p => String(p.kind).indexOf('클래식') === 0);
+
+$('#seasonList').innerHTML = seasons.map(p => {
+  const isCl = String(p.kind).indexOf('클래식') >= 0;
+  const t = isCl ? shortName(p.name) : shortName(p.name);
+  const samples = (p.sample_episodes || []).slice(0, 3).map(s =>
+    '<button class="srow" data-vid="' + esc(s.video_id) + '" data-title="' + esc(s.title) + '" data-url="' + esc(s.url) + '"><span class="sp">▶</span><span class="st">' + esc(cleanTitle(s.title)) + '</span></button>'
+  ).join('');
+  return '<article class="pcard">' +
+    '<div class="ptop"><span class="kind-pill ' + (isCl ? 'kind' : 'season') + '">' + esc(isCl ? '★NEW★ 클래식풍' : '시즌') + '</span><span class="cnt2" style="margin:0 0 0 auto">' + p.video_count + '편</span></div>' +
+    '<h3>' + esc(t) + '</h3>' +
+    (p.note ? '<p class="pnote">' + esc(p.note) + '</p>' : '') +
+    '<div class="prow"><button class="popen" data-pl="' + esc(p.playlist_id) + '">▶ 재생목록으로 보기</button>' +
+      '<a class="plink" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="유튜브에서 열기">↗</a></div>' +
+    (samples ? '<div class="samples"><div class="sl">이런 편이 들어 있어요</div>' + samples + '</div>' : '') +
+  '</article>';
+}).join('');
+
+$('#classicCnt').textContent = DATA.classic_episodes.length + '편';
+const groups = [];
+DATA.classic_episodes.forEach(e => {
+  const s = (e.code.match(/^(S\d{2})/) || [, '기타'])[1];
+  if (!groups.some(g => g.s === s)) groups.push({ s, eps: [] });
+  groups.find(g => g.s === s).eps.push(e);
+});
+$('#classicList').innerHTML = groups.sort((a, b) => a.s.localeCompare(b.s)).map(g =>
+  '<div class="epgroup"><h4><span class="cbadge">' + esc(g.s) + '</span><span class="n2">' + g.eps.length + '편</span></h4>' +
+  g.eps.map(e =>
+    '<button class="erow" data-vid="' + esc(e.video_id) + '" data-title="' + esc(e.title) + '" data-dur="' + esc(e.duration) + '" data-url="' + esc(e.url) + '">' +
+      '<span class="ec">' + esc(e.code.replace(/^S\d{2}/, '')) + '</span>' +
+      '<span class="et">' + esc(cleanTitle(e.title)) + '</span>' +
+      '<span class="ed">' + esc(e.duration === '(미확인)' ? '' : e.duration) + '</span><span class="ep">▶</span>' +
+    '</button>').join('') +
+  '</div>').join('');
+
+/* ---------- tab 2 : themes ---------- */
+const themePlaylists = DATA.playlists.filter(p => String(p.kind).indexOf('테마') === 0);
+const pick = (names) => names.map(n => themePlaylists.find(p => p.name === n)).filter(Boolean);
+const CORE = [
+  { h: '📖 책·독서', d: '책 읽는 아이로 이어가는 모음 — 보드북과 가장 결이 가까워요', items: pick(['Caillou Reading']) },
+  { h: '🎵 노래', d: '짧은 노래라 양치·기분·안전 같은 생활 습관에 붙이기 좋아요', items: pick(['Caillou Songs', 'Sing with Caillou! ♫']) },
+  { h: '🔤 배움', d: '숫자·동요 위주 — One or Many 책과 함께 보기 좋아요', items: pick(['Learn along with Caillou']) },
+  { h: '⏱ 짧은 클립', d: '3~4분 클립 모음 — 집중 시간이 짧은 29개월에게 가장 실용적이에요', items: pick(['Caillou Clips!']) },
+  { h: '🤝 인성·친구', d: '친절·관계 이야기 — 8살 첫째에게도 좋아요', items: pick(["Caillou's Kind Adventures", "Caillou's Friends"]) },
+  { h: '👧 남매', d: '형제 자매 갈등과 화해 — My Birth 책 뒤에 이어 보여주기 좋아요', items: pick(['Rosie VS Caillou']) }
+];
+function pcardHTML(p) {
+  const cls = String(p.kind).indexOf('노래') >= 0 ? 'song' : 'kind';
+  const samples = (p.sample_episodes || []).slice(0, 2).map(s =>
+    '<button class="srow" data-vid="' + esc(s.video_id) + '" data-title="' + esc(s.title) + '" data-url="' + esc(s.url) + '"><span class="sp">▶</span><span class="st">' + esc(cleanTitle(s.title)) + '</span></button>').join('');
+  return '<article class="pcard">' +
+    '<div class="ptop"><span class="kind-pill ' + cls + '">' + esc(String(p.kind).replace(/^테마\(|\)$/g, '')) + '</span><span class="cnt2" style="margin:0 0 0 auto">' + p.video_count + '편</span></div>' +
+    '<h3>' + esc(shortName(p.name)) + '</h3>' +
+    (p.note ? '<p class="pnote">' + esc(p.note) + '</p>' : '') +
+    '<div class="prow"><button class="popen" data-pl="' + esc(p.playlist_id) + '">▶ 재생목록으로 보기</button>' +
+      '<a class="plink" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="유튜브에서 열기">↗</a></div>' +
+    (samples ? '<div class="samples"><div class="sl">이런 편이 들어 있어요</div>' + samples + '</div>' : '') +
+  '</article>';
+}
+$('#themeList').innerHTML = CORE.map(c => c.items.length ?
+  '<section class="sec"><div class="sec-head"><span class="bar"></span><h2>' + c.h + '</h2></div><p class="sec-desc">' + esc(c.d) + '</p>' + c.items.map(pcardHTML).join('') + '</section>' : '').join('');
+
+const coreNames = CORE.reduce((a, c) => a.concat(c.items.map(i => i.name)), []);
+const rest = DATA.playlists.filter(p => coreNames.indexOf(p.name) < 0 && /^(테마|모음)/.test(String(p.kind))).sort((a, b) => b.video_count - a.video_count);
+const bigOnes = rest.filter(p => p.video_count >= 1000);
+const restSmall = rest.filter(p => p.video_count < 1000);
+$('#moreList').innerHTML =
+  restSmall.map(pcardHTML).join('') +
+  (bigOnes.length ? '<div class="sl" style="font-size:10px;font-weight:800;color:#9C8B7C;margin:14px 2px 4px">전체 모음 (링크로만 열어 주세요)</div>' +
+    bigOnes.map(p => '<a class="biglink" href="' + esc(p.url) + '" target="_blank" rel="noopener"><span><span class="bt">' + esc(shortName(p.name)) + '</span><span class="bn">영상 ' + p.video_count + '편' + (p.note ? ' · ' + esc(p.note) : '') + '</span></span><span class="ba">열기 ↗</span></a>').join('') : '');
+
+/* ---------- delegated clicks ---------- */
+document.addEventListener('click', (e) => {
+  const v = e.target.closest('[data-vid]');
+  if (v) {
+    playVideo({ video_id: v.dataset.vid, title: v.dataset.title, duration: v.dataset.dur, url: v.dataset.url });
+    return;
+  }
+  const pl = e.target.closest('[data-pl]');
+  if (pl) {
+    const p = DATA.playlists.find(x => x.playlist_id === pl.dataset.pl);
+    if (p) playPlaylist(p);
+  }
+});
+
+/* ---------- tabs ---------- */
+$$('.tab').forEach(btn => btn.addEventListener('click', () => {
+  const i = btn.id.split('-')[1];
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+  $$('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + i; });
+  window.scrollTo({ top: Math.max(0, $('.tabs').offsetTop - 2), behavior: 'smooth' });
+}));
+</script>
+</body>
+</html>
