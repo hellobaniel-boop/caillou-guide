@@ -354,8 +354,7 @@ details.more .inner{padding:0 12px 12px}
     <div class="stats">
       <span class="stat">보드북 <b>16권</b></span>
       <span class="stat">공식 영상 <b>32편</b></span>
-      <span class="stat">시즌 <b>6개</b></span>
-      <span class="stat">테마 <b>22개</b></span>
+      <span class="stat">재생목록 <b>28개</b></span>
     </div>
   </header>
 
@@ -565,7 +564,7 @@ function renderBooks() {
     shown += list.length;
     html += '<section class="sec">' +
       '<div class="sec-head"><span class="bar" style="background:' + ['#E5B94B', '#7FB58F', '#7BA3CC', '#A794CC', '#E0765A'][i % 5] + '"></span>' +
-      '<h2>' + esc(SET_LABEL[s.name] || s.name) + ' ' + s.books.length + '권</h2><span class="cnt">' + list.length + '권 보기</span></div>' +
+      '<h2>' + esc(SET_LABEL[s.name] || s.name) + '</h2><span class="cnt">' + (list.length === s.books.length ? s.books.length : list.length + ' / ' + s.books.length) + '권</span></div>' +
       (SET_DESC[s.name] ? '<p class="sec-desc">' + esc(SET_DESC[s.name]) + '</p>' : '') +
       list.map(bookCard).join('') +
     '</section>';
@@ -573,8 +572,9 @@ function renderBooks() {
   $('#bookList').innerHTML = html;
   $('#bookEmpty').hidden = shown > 0;
   const note = [];
-  note.push(shortOnly ? '⏱ 대표 영상이 6분 이내인 책만' : '보드북 16권 전체');
   if (q) note.push('“' + $('#q').value.trim() + '” 검색 결과');
+  if (shortOnly) note.push('⏱ 대표 영상 6분 이내');
+  if (!q && !shortOnly) note.push('보드북 16권 전체');
   note.push(shown + '권');
   $('#resultNote').textContent = note.join(' · ');
 }
