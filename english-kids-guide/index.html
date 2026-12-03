@@ -467,7 +467,6 @@ function videoRow(v, opts){
   if (opts.seriesName) meta.push(opts.seriesName);
   if (v.seasonal) meta.push(v.seasonal + ' 한정');
   else if (v.note) meta.push(v.note);
-  if (!v.embed) meta.push('새 창에서 열려요');
   const thumb = '<span class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="104" height="59">' +
       (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '') +
       (v.embed
