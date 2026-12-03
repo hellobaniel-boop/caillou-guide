@@ -12,6 +12,10 @@
 </head>
 <body>
 <div class="bar">iPhone 12/13 (390 × 844) — 임시 검증용 페이지</div>
-<div class="phone"><iframe src="./index.html" title="미리보기"></iframe></div>
+<div class="phone"><iframe id="f" src="./index.html" title="미리보기"></iframe></div>
+<script>
+  const q = new URLSearchParams(location.search).get('v');
+  if (q && document.getElementById('f').src !== './index.html?v=' + q) document.getElementById('f').src = './index.html?v=' + q;
+</script>
 </body>
 </html>
